@@ -63,6 +63,24 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define VA_Pin GPIO_PIN_0
+#define VA_GPIO_Port GPIOC
+#define VB_Pin GPIO_PIN_1
+#define VB_GPIO_Port GPIOC
+#define VC_Pin GPIO_PIN_2
+#define VC_GPIO_Port GPIOC
+#define Motor_NTC_Pin GPIO_PIN_3
+#define Motor_NTC_GPIO_Port GPIOC
+#define IC_Pin GPIO_PIN_0
+#define IC_GPIO_Port GPIOA
+#define IB_Pin GPIO_PIN_1
+#define IB_GPIO_Port GPIOA
+#define IA_Pin GPIO_PIN_2
+#define IA_GPIO_Port GPIOA
+#define VBUS_Pin GPIO_PIN_5
+#define VBUS_GPIO_Port GPIOC
+#define DRV_NTC_Pin GPIO_PIN_2
+#define DRV_NTC_GPIO_Port GPIOB
 #define Key4_Pin GPIO_PIN_6
 #define Key4_GPIO_Port GPIOC
 #define Key3_Pin GPIO_PIN_7
@@ -71,6 +89,12 @@ void Error_Handler(void);
 #define Key2_GPIO_Port GPIOC
 #define Key1_Pin GPIO_PIN_9
 #define Key1_GPIO_Port GPIOC
+#define ENC_CSN_Pin GPIO_PIN_2
+#define ENC_CSN_GPIO_Port GPIOD
+#define ENC_SCK_Pin GPIO_PIN_3
+#define ENC_SCK_GPIO_Port GPIOB
+#define ENC_MISO_Pin GPIO_PIN_4
+#define ENC_MISO_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
