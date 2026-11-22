@@ -36,6 +36,9 @@ extern "C" {
 #include "bsp_tim2.h"
 #include "bsp_key.h"
 #include "Motor.h"
+#include "PID.h"
+#include "bsp_adc1.h"
+
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/

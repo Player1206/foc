@@ -47,6 +47,9 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_SOURCE_DIR}/Core/Src/Motor.c
     ${CMAKE_SOURCE_DIR}/Core/Src/bsp_tim2.c
     ${CMAKE_SOURCE_DIR}/Core/Src/bsp_key.c
+    ${CMAKE_SOURCE_DIR}/Core/Src/PID.c
+    Core/Src/bsp_adc1.c
+    Core/Inc/bsp_adc1.h
 )
 
 # Add include paths

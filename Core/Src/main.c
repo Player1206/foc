@@ -18,6 +18,8 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "Motor.h"
+#include "bsp_adc1.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -112,9 +114,14 @@ int main(void)
   MX_ADC2_Init();
   MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
-  hal_TIM_PWM_Start(&htim1);//六路PWM输出
+
+
+  BSP_TIM_PWM_Start(&htim1);//六路PWM输出
   BSP_TIM2_RegisterCallback(Motor_Update_SVPWM);//注册电机更新函数
   HAL_TIM_Base_Start_IT(&htim2);//启动定时器2中断
+
+  BSP_ADC1_Init();//初始化ADC1注入通道采集电流
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -159,12 +166,25 @@ int main(void)
         log_index = 0;
         for(int i = 0 ; i < LOG_len; i++)
         {
-            printf("%ld,%ld,%ld\r\n", log_u[i], log_v[i], log_w[i]);
+            //printf("%ld,%ld,%ld\r\n", log_u[i], log_v[i], log_w[i]);
         }
-        printf("\r\n");
+        //printf("\r\n");
     }
-    HAL_Delay(1000);
+
+    if(log_index_i >= LOG_len)
+    {
+      log_index_i = 0;
+      for(int i = 0 ; i < LOG_len; i++)
+      {
+        printf("%ld,%ld,%ld\r\n", log_iu[i], log_iv[i], log_iw[i]);
+      }
+      printf("\r\n");
+    }
+
+    HAL_Delay(10);
   }
+
+
   /* USER CODE END 3 */
 }
 

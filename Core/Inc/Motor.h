@@ -26,7 +26,7 @@
     #define MOTOR_PWM_ARR 4249
     #define LOG_len 1000
     #define MOTOR_RAMP_STEP 0.001f
-    #define MOTOR_SVPWM_MODULATION (0.2f)   /* SVPWM 调制比，此归一化下线性区上限 0.866 */
+    #define MOTOR_SVPWM_MODULATION (0.6f)   /* SVPWM 调制比，此归一化下线性区上限 0.866 */
 
     /* SVPWM 数学常量（全部带 f 后缀，防止 double 提升，M4F 无双精度硬件） */
     #define PI              (3.14159265f)

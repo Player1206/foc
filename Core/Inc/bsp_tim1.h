@@ -20,7 +20,7 @@
     extern "C" {
     #endif
 
-    void hal_TIM_PWM_Start(TIM_HandleTypeDef *htim);
+    void BSP_TIM_PWM_Start(TIM_HandleTypeDef *htim);
 
     #ifdef __cplusplus
    }

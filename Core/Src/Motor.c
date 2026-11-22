@@ -160,7 +160,7 @@ void Motor_Update_SVPWM(void)
     /* 相位映射到 0~2π 电角度 */
     theta = ((float)phase / 4294967296.0f) * TWO_PI;
 
-    /* 旋转电压矢量：幅值 = 调制比，角度 = theta（float 运算，M4F 硬件加速） */
+    /* 旋转电压矢量：幅值 = 调制比，角度 = theta */
     V_alpha = MOTOR_SVPWM_MODULATION * cosf(theta);
     V_beta  = MOTOR_SVPWM_MODULATION * sinf(theta);
 
