@@ -38,7 +38,7 @@ extern "C" {
 #include "Motor.h"
 #include "PID.h"
 #include "bsp_adc1.h"
-
+#include "bsp_spi1.h"
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/

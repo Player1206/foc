@@ -54,9 +54,10 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
             calib_sum_b += raw_b;
             calib_sum_c += raw_c;
             calib_cnt++;
+
             if(calib_cnt >= 1000)
             {
-                offset_a = (float)calib_sum_a / calib_cnt;  /* 浮点除法，保留小数 */
+                offset_a = (float)calib_sum_a / calib_cnt;
                 offset_b = (float)calib_sum_b / calib_cnt;
                 offset_c = (float)calib_sum_c / calib_cnt;
             }
@@ -68,9 +69,10 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
         current_b = (raw_b - offset_b) * ADC1_LSB;
         current_c = (raw_c - offset_c) * ADC1_LSB;
 
-        /* 共模误差扣除：三线制系统 ia+ib+ic 恒为0，
-         * 三相之和的 1/3 就是三个通道共同漂移的量（地弹/参考电平跳动），
-         * 从每相里减掉，否则手转时会出现三相同向偏差 */
+        /* 
+            共模误差扣除：KCL ia+ib+ic 恒为0，
+            三相之和的 1/3 就是三个通道共同漂移的量
+        */
         {
             float common = (current_a + current_b + current_c) * 0.33333333f;
             current_a -= common;
@@ -80,11 +82,16 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
 
         if(log_index_i < LOG_len)
         {
-            log_iu[log_index_i] = (int32_t)(current_a * 1000); /* float 转 mA，否则截断成 0 */
+            log_iu[log_index_i] = (int32_t)(current_a * 1000);
             log_iv[log_index_i] = (int32_t)(current_b * 1000);
             log_iw[log_index_i] = (int32_t)(current_c * 1000);
             log_index_i++;
         }
-    
+
+        /* 触发 MT6701 编码器 SPI DMA 读取
+         * 流水线时序：本周期触发(约2.3~4.5us传完)，DMA回调里解析，
+         * 下个 20kHz 周期角度已就绪 */
+        MT6701_TriggerRead();
+
     }
 }
