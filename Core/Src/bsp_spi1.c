@@ -1,7 +1,12 @@
 #include "bsp_spi1.h"
+#include <stdint.h>
 #include <string.h>
-#include "Motor.h"   /* TWO_PI */
+#include <math.h>
+#include "Motor.h"   /* TWO_PI / MOTOR_POLE_PAIRS */
+#include "FOC_math.h" /* foc_calibrating 标定门控 */
+#include "stm32g4xx_hal_tim.h"
 
+extern TIM_HandleTypeDef htim1;
 extern SPI_HandleTypeDef hspi1;   /* main.c 中定义 */
 
 /*
@@ -23,6 +28,7 @@ extern SPI_HandleTypeDef hspi1;   /* main.c 中定义 */
  static MT6701_SensorType mt6701 = {0};
  //DMA接收缓冲区
  uint8_t mt6701_rx_buf[3] = {0};
+ float elec_zero_offset = 0.0f;
 
  /*
 *********************************************************************************************************
@@ -172,6 +178,95 @@ void HAL_SPI_RxCpltCallback(SPI_HandleTypeDef *hspi)
     {
         MT6701_ProcessDMA();
     }
+}
+
+void Encoder_CalibOffset(void)
+{
+    float sin_sum = 0.0f;
+    float cos_sum = 0.0f;
+    float duty_u, duty_v, duty_w;
+
+    /* 标定独占输出级：挂起 20kHz 电流环，防止零矢量覆盖对齐 CCR */
+    motor_state = 0;
+    foc_calibrating = 1;
+
+    //将转子拖到电角度0位
+    SVPWM_calc(0.55f, 0.0f, &duty_u, &duty_v, &duty_w);
+    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, (uint16_t)(duty_u * MOTOR_PWM_ARR));
+    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, (uint16_t)(duty_v * MOTOR_PWM_ARR));
+    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_3, (uint16_t)(duty_w * MOTOR_PWM_ARR));
+
+    //等转子震荡衰减
+    HAL_Delay(1500);
+
+    //采样100次，向量平均（每次间隔2ms，让噪声有机会被平均掉）
+    for(int i = 0; i < 100; i++)
+    {
+        float a = MT6701_GetAngle();
+        sin_sum += sinf(a);
+        cos_sum += cosf(a);
+        HAL_Delay(2);
+    }
+    
+    //使用atan2向量平均避免算术平均=3.14 例如一个点震荡0.01<->6.27
+    elec_zero_offset = atan2f(sin_sum, cos_sum);
+
+    //归一化
+    if(elec_zero_offset < 0) elec_zero_offset += TWO_PI;
+
+    //释放电机
+    SVPWM_calc(0, 0, &duty_u, &duty_v, &duty_w);
+    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, (uint16_t)(duty_u * MOTOR_PWM_ARR));
+    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, (uint16_t)(duty_v * MOTOR_PWM_ARR));
+    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_3, (uint16_t)(duty_w * MOTOR_PWM_ARR));
+
+    //解除门控，电流环恢复接管
+    foc_calibrating = 0;
+
+    printf("elec_zero_offset: %f\r\n", elec_zero_offset);
+}
+
+/* 机械角 -> 电角度：(θm - 零偏) × 极对数，归一化到 0~2π
+ * 方向暂定 +1，开环正转时若发现 mech_angle 往下掉，改为 (offset - θm) */
+float Encoder_GetElecAngle(void)
+{
+    float theta_e = (MT6701_GetAngle() - elec_zero_offset)
+                    * MOTOR_POLE_PAIRS * SPEED_DIRECTION;
+
+    /* fmodf 对负数返回负值，所以负结果 +2π */
+    theta_e = fmodf(theta_e, TWO_PI);
+    if (theta_e < 0.0f) theta_e += TWO_PI;
+
+    /* 注意：本函数在 20kHz 中断里被调用，严禁 printf！ */
+
+    return theta_e;
+}
+
+float motor_rad(void)
+{
+    float current_speed = MT6701_GetAngle();
+    static float last_mach_speed = 0;
+
+    float mech_rad = (current_speed - last_mach_speed) / 0.001f;
+    last_mach_speed = current_speed;
+
+    /* 回绕折返：角度 0<->2π 跳变时差分会是 ±2π，正常转速不可能超过半圈每毫秒，
+     * 超过 ±π 说明是回绕，修正回来（不修的话反转/过零瞬间速度会飙成巨大值） */
+    if (mech_rad >  PI) mech_rad -= TWO_PI;
+    if (mech_rad < -PI) mech_rad += TWO_PI;
+
+    //rad/s
+    float mech_speed = mech_rad * SPEED_DIRECTION;
+
+    //rad/s -> RPM
+    float Motor_RPM = mech_speed * 60 / TWO_PI;
+
+    //低通滤波
+    static float Motor_RPM_LPF = 0;
+    Motor_RPM_LPF = Motor_RPM_LPF * (1 - FILTER_COEFF) + Motor_RPM * FILTER_COEFF;
+    Motor_RPM = Motor_RPM_LPF;
+
+    return Motor_RPM;
 }
 
 

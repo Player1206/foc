@@ -18,6 +18,8 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "bsp_spi1.h"
+#include <stdio.h>
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -50,6 +52,7 @@ DMA_HandleTypeDef hdma_spi1_tx;
 
 TIM_HandleTypeDef htim1;
 TIM_HandleTypeDef htim2;
+TIM_HandleTypeDef htim3;
 
 UART_HandleTypeDef huart3;
 DMA_HandleTypeDef hdma_usart3_tx;
@@ -68,6 +71,7 @@ static void MX_TIM2_Init(void);
 static void MX_ADC1_Init(void);
 static void MX_ADC2_Init(void);
 static void MX_SPI1_Init(void);
+static void MX_TIM3_Init(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -113,15 +117,23 @@ int main(void)
   MX_ADC1_Init();
   MX_ADC2_Init();
   MX_SPI1_Init();
+  MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
 
 
   BSP_TIM_PWM_Start(&htim1);//六路PWM输出
-  BSP_TIM2_RegisterCallback(Motor_Update_SVPWM);//注册电机更新函数
-  HAL_TIM_Base_Start_IT(&htim2);//启动定时器2中断
 
   BSP_ADC1_Init();//初始化ADC1注入通道采集电流
-  MT6701_Init();//初始化磁编码器（CS引脚已由MX_GPIO_Init配置）
+  MT6701_Init();//初始化磁编码器
+
+  //等待电流标定
+  HAL_Delay(100);
+
+  Encoder_CalibOffset();
+  Encoder_GetElecAngle();
+
+  BSP_TIM3_RegisterCallback(Speed_Loop_Tick);
+  HAL_TIM_Base_Start_IT(&htim3);
 
   /* USER CODE END 2 */
 
@@ -133,7 +145,6 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    /* 按键扫描已移入 SysTick 中断（stm32g4xx_it.c），此处只负责弹事件 */
 
     /* 弹出并处理按键事件 */
     Key_Event_t key_ev = BSP_Key_GetEvent();
@@ -143,20 +154,22 @@ int main(void)
             printf("[KEY] K1 press\r\n");
             motor_state = !motor_state; // 切换电机状态
             break;
-        case KEY2_PRESS:                  /* K2: 预留 */
-            printf("[KEY] K2 press\r\n");
+        case KEY2_PRESS:                  /* K2: 运行中重做零偏标定（验证标定修复用，标定时转子会被拧动） */
+            printf("[KEY] K2: recalib start\r\n");
+            Encoder_CalibOffset();
+            printf("[KEY] K2: recalib done\r\n");
             break;
-        case KEY3_PRESS:                  /* K3: 加速 */
+        case KEY3_PRESS:                  /* K3: 速度 +100 RPM */
             printf("[KEY] K3 press\r\n");
-            target_frequency += 5.0f; // 增加目标频率
-            if (target_frequency > 50.0f) // 限制最大频率为 50 Hz
-                target_frequency = 50.0f;
+            Target_speed += 100.0f;       /* 增加速度环给定 */
+            if (Target_speed > 3000.0f)   /* 上限 3000 RPM，按电机铭牌调整 */
+                Target_speed = 3000.0f;
             break;
-        case KEY4_PRESS:                  /* K4: 减速 */
+        case KEY4_PRESS:                  /* K4: 速度 -100 RPM */
             printf("[KEY] K4 press\r\n");
-            target_frequency -= 5.0f; // 减少目标频率
-            if (target_frequency < 0.0f) // 限制最小频率为 0 Hz
-                target_frequency = 0.0f;
+            Target_speed -= 100.0f;       /* 减小速度环给定 */
+            if (Target_speed < 0.0f)      /* 先禁负速：方向未验证前防反转失控 */
+                Target_speed = 0.0f;
             break;
         default:
             break;
@@ -182,9 +195,16 @@ int main(void)
       //printf("\r\n");
     }
 
-    printf("%.3f\r\n", MT6701_GetAngle());
+    //printf("%.3f\r\n", MT6701_GetAngle());
 
-    HAL_Delay(10);
+    /* 速度环调试输出：给定RPM、实测RPM、电流环iq给定 */
+    printf("%.1f, %.1f, %.3f\r\n", Target_speed, Actual_speed, foc_iq_ref);
+    //printf("%.1f, %.1f\n" foc_IF_iq)
+
+    //printf("%.1f\n",motor_rad());
+    //printf("%.1f\n",Encoder_GetElecAngle());
+
+    HAL_Delay(100);
   }
 
 
@@ -613,6 +633,51 @@ static void MX_TIM2_Init(void)
 }
 
 /**
+  * @brief TIM3 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM3_Init(void)
+{
+
+  /* USER CODE BEGIN TIM3_Init 0 */
+
+  /* USER CODE END TIM3_Init 0 */
+
+  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+
+  /* USER CODE BEGIN TIM3_Init 1 */
+
+  /* USER CODE END TIM3_Init 1 */
+  htim3.Instance = TIM3;
+  htim3.Init.Prescaler = 9;
+  htim3.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim3.Init.Period = 16999;
+  htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  if (HAL_TIM_Base_Init(&htim3) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
+  if (HAL_TIM_ConfigClockSource(&htim3, &sClockSourceConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&htim3, &sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN TIM3_Init 2 */
+
+  /* USER CODE END TIM3_Init 2 */
+
+}
+
+/**
   * @brief USART3 Initialization Function
   * @param None
   * @retval None
@@ -732,6 +797,10 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
     if (htim->Instance == TIM2)
     {
        BSP_TIM2_InvokeTick();
+    }
+    else if (htim->Instance == TIM3)
+    {
+       BSP_TIM3_InvokeTick();   /* 速度环 1kHz 节拍 */
     }
 }
 

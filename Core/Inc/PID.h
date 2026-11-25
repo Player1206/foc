@@ -35,6 +35,9 @@
     float output_limit;        // 输出限幅
 } PID_Init;
 
+/* 通用PID计算：pid->Target 为给定，actual 为反馈，返回限幅后的输出 */
+float PID_Calculate(PID_Init *pid, float actual);
+
 
     #ifdef __cplusplus
    }

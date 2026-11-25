@@ -1,6 +1,6 @@
 #include "PID.h"
 
-PID_Init SpeedPID = {};
+
 
 // PID计算函数
 float PID_Calculate(PID_Init *pid, float actual) 

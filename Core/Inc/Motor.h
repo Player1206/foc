@@ -22,6 +22,7 @@
 
     #define MOTOR_SINE_SIZE 256
     #define MOTOR_PWM_FREQ 20000
+    #define MOTOR_POLE_PAIRS 7
     #define MOTOR_PWM_CENTER 2125
     #define MOTOR_PWM_ARR 4249
     #define LOG_len 1000
@@ -34,6 +35,7 @@
     #define SQRT3           (1.73205081f)
     #define SQRT3_BY_2      (0.86602540f)   /* √3/2 = sin60° */
     #define TWO_BY_SQRT3    (1.15470054f)   /* 2/√3，宏名不能以数字开头 */
+    #define ONE_BY_SQRT3    (0.57735027f)   /* 1/√3，Clarke β 分量系数 */
 
     extern uint16_t motor_state;
     extern volatile float target_frequency;
@@ -46,7 +48,7 @@
 
     void Motor_Update(void);
 
-    void Motor_Update_SVPWM(void);
+    void Motor_Update_SVPWM(float V_alpha, float V_beta);
     void SVPWM_calc(float V_alpha, float V_beta, float *duty_u, float *duty_v, float *duty_w);
     uint8_t SVPWM_GetSector(float V_alpha, float V_beta);
 

@@ -50,6 +50,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_SOURCE_DIR}/Core/Src/PID.c
     ${CMAKE_SOURCE_DIR}/Core/Src/bsp_adc1.c
     ${CMAKE_SOURCE_DIR}/Core/Src/bsp_spi1.c
+    ${CMAKE_SOURCE_DIR}/Core/Src/bsp_tim3.c
+    Core/Src/FOC_math.c
 )
 
 # Add include paths

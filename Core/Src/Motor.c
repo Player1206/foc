@@ -45,7 +45,7 @@ extern TIM_HandleTypeDef htim1;
 
 volatile float target_frequency = 0; // 目标频率，单位 Hz
 volatile float current_frequency = 0; // 当前频率，单位 Hz
-static volatile uint32_t phase;
+static volatile uint32_t phase;       /* DDS 相位累加器（Motor_Update 开环参考用） */
 static volatile uint32_t phase_step;
 uint16_t motor_sector = 0;
 
@@ -125,44 +125,12 @@ void Motor_Update(void)
     }
 }
 
-void Motor_Update_SVPWM(void)
+/* 输出级：闭环电流环把 αβ 电压矢量调制成三相 CCR
+ * （原开环 DDS 逻辑已退役，Motor_Update() 保留作参考） */
+void Motor_Update_SVPWM(float V_alpha, float V_beta)
 {
-    float theta;              /* 电角度 */
-    float V_alpha, V_beta;
     float duty_u, duty_v, duty_w;
-
     uint16_t ccr_u, ccr_v, ccr_w;
-
-    if(!motor_state) return;
-
-
-    /*
-        频率斜坡：current_frequency 以固定步进逼近 target_frequency，
-        防止频率阶跃导致失步（步进 MOTOR_RAMP_STEP = 20 Hz/s @20kHz）
-    */
-    if(current_frequency < target_frequency)
-    {
-        current_frequency += MOTOR_RAMP_STEP;
-        if(current_frequency > target_frequency)
-            current_frequency = target_frequency;
-    }
-    else if(current_frequency > target_frequency)
-    {
-        current_frequency -= MOTOR_RAMP_STEP;
-        if(current_frequency < target_frequency)
-            current_frequency = target_frequency;
-    }
-
-    /* 32 位相位累加器（DDS），步进由斜坡后的实际频率决定 */
-    phase_step = (uint32_t)(current_frequency / MOTOR_PWM_FREQ * 4294967296.0f);
-    phase += phase_step;
-
-    /* 相位映射到 0~2π 电角度 */
-    theta = ((float)phase / 4294967296.0f) * TWO_PI;
-
-    /* 旋转电压矢量：幅值 = 调制比，角度 = theta */
-    V_alpha = MOTOR_SVPWM_MODULATION * cosf(theta);
-    V_beta  = MOTOR_SVPWM_MODULATION * sinf(theta);
 
     SVPWM_calc(V_alpha, V_beta, &duty_u, &duty_v, &duty_w);
 
@@ -177,25 +145,6 @@ void Motor_Update_SVPWM(void)
     __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, ccr_u);
     __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, ccr_v);
     __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_3, ccr_w);
-
-    /*
-        日志采集：50 分频 → 400 Hz 采样率，
-        1000 条覆盖 2.5 s（10 Hz 正弦 = 25 个完整周期），
-        采集间隔 2.5 s，打印约 0.4 s，主循环大部分时间空闲
-    */
-    static uint8_t log_div = 0;
-    log_div++;
-    if(log_div >= 50)
-    {
-        log_div = 0;
-        if(log_index < LOG_len)
-        {
-            log_u[log_index] = (int32_t)ccr_u;
-            log_v[log_index] = (int32_t)ccr_v;
-            log_w[log_index] = (int32_t)ccr_w;
-            log_index++;
-        }
-    }
 }
 
 void SVPWM_calc(float V_alpha, float V_beta, float *duty_u, float *duty_v, float *duty_w)

@@ -1,4 +1,5 @@
 #include "bsp_adc1.h"
+#include "FOC_math.h"
 #include "stm32g4xx_hal_adc_ex.h"
 
 extern ADC_HandleTypeDef hadc1;
@@ -69,7 +70,7 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
         current_b = (raw_b - offset_b) * ADC1_LSB;
         current_c = (raw_c - offset_c) * ADC1_LSB;
 
-        /* 
+        /*
             共模误差扣除：KCL ia+ib+ic 恒为0，
             三相之和的 1/3 就是三个通道共同漂移的量
         */
@@ -78,6 +79,13 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
             current_a -= common;
             current_b -= common;
             current_c -= common;
+        }
+
+        /* 20kHz 电流环：Clarke -> Park -> 双PI -> 反Park -> SVPWM 输出
+         * 标定期间挂起（foc_calibrating=1），防止零矢量覆盖标定对齐矢量 */
+        if (!foc_calibrating)
+        {
+            ElectricityPID_Calculate();
         }
 
         if(log_index_i < LOG_len)

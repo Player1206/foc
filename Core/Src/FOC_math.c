@@ -1,0 +1,99 @@
+#include "FOC_math.h"
+#include "Motor.h"
+#include "PID.h"
+#include "bsp_adc1.h"
+#include "bsp_spi1.h"
+#include <math.h>
+#include <stdint.h>
+
+volatile float Target_speed = 0;
+volatile float Actual_speed = 0;
+
+/* 零偏标定门控：标定期间电流环 ISR 挂起，
+ * 否则 20kHz 零矢量输出会覆盖标定写入的对齐矢量，
+ * 转子拖不到位 -> dq 坐标系与磁极错位 -> 闭环锁死不出力矩 */
+volatile uint8_t foc_calibrating = 0;
+
+/* 速度环 PID 初值（1kHz 执行，输出 = iq 给定，单位 A）*/
+PID_Init SpeedPID = {
+    .Kp = 0.0f,
+    .Ki = 0.0f,
+    .integral_limit = 0.0f,
+    .output_limit = 0.0f,
+};
+
+PID_Init electricity_Iq_PID = {
+	.Kp = 0.5f,
+	.Ki = 0.05f,
+	.integral_limit = 0.6f,
+	.output_limit = 0.6f,
+};
+
+PID_Init electricity_Id_PID = {
+	.Kp = 0.5f,
+	.Ki = 0.05f,
+	.integral_limit = 0.6f,
+	.output_limit = 0.6f,
+};
+
+volatile float foc_iq_ref = 0.0f;   /* 速度环输出，闭环后由 20kHz 电流环读取 */
+float foc_IF_iq = 0.42f;
+
+//速度环：由 1kHz 定时器调用，输出 iq 给定(A)
+float SpeedPID_Calculate(float target_rpm)
+{
+    Actual_speed = motor_rad();
+    SpeedPID.Target = target_rpm;
+	SpeedPID.output = PID_Calculate(&SpeedPID, Actual_speed);
+    foc_iq_ref = SpeedPID.output;
+
+    return SpeedPID.output;
+}
+
+/* 电流环：20kHz，在 ADC 采样完成后调用
+ * 链路：Clarke(完整式) -> Park -> 双PI -> 反Park -> Motor_Update_SVPWM 输出级 */
+void ElectricityPID_Calculate(void)
+{
+	/* 停机门控（K1 控制 motor_state）：零矢量 + 复位积分器，防上电饱和 */
+	if (!motor_state)
+	{
+		electricity_Iq_PID.integral = 0.0f;
+		electricity_Iq_PID.output = 0.0f;
+		electricity_Id_PID.integral = 0.0f;
+		electricity_Id_PID.output = 0.0f;
+		Motor_Update_SVPWM(0.0f, 0.0f);
+		return;
+	}
+
+	/* Clarke 完整式：2/3·ia − 1/3·ib − 1/3·ic */
+	float i_alpha = 0.66666667f * current_a - 0.33333334f * current_b - 0.33333334f * current_c;
+	float i_beta = (current_b - current_c) * ONE_BY_SQRT3;
+
+	/* Park：角度只取一次，sin/cos 共用 */
+	float theta = Encoder_GetElecAngle();
+	float s = sinf(theta);
+	float c = cosf(theta);
+	float i_d =  i_alpha * c + i_beta * s;
+	float i_q = -i_alpha * s + i_beta * c;
+
+	/* 双 PI：q 轴跟速度环给定，d 轴压到 0 */
+    electricity_Iq_PID.Target = foc_IF_iq;
+	//electricity_Iq_PID.Target = foc_iq_ref;
+	electricity_Id_PID.Target = 0.0f;
+	float v_q = PID_Calculate(&electricity_Iq_PID, i_q);
+	float v_d = PID_Calculate(&electricity_Id_PID, i_d);
+
+	/* 反 Park：dq -> αβ */
+	float v_alpha = v_d * c - v_q * s;
+	float v_beta  = v_d * s + v_q * c;
+
+	Motor_Update_SVPWM(v_alpha, v_beta);
+}
+
+/* 注册到 TIM3 1kHz 节拍的包装函数 */
+void Speed_Loop_Tick(void)
+{
+    SpeedPID_Calculate(Target_speed);
+}
+
+
