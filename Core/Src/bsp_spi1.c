@@ -10,23 +10,19 @@ extern TIM_HandleTypeDef htim1;
 extern SPI_HandleTypeDef hspi1;   /* main.c 中定义 */
 
 /*
- 
  * SSI 24位数据帧 (MSB先收到):
- *   raw[23]     = 错误/起始标志位 (正常=1)
- *   raw[22:9]   = 14位角度数据
- *   raw[8:5]    = 4位磁场状态
- *   raw[5:0]    = 6位CRC校验值
+ *   raw[23:10]  = 14位角度数据 D[13:0]
+ *   raw[9:6]    = 4位磁场状态 Mg[3:0]
+ *   raw[5:0]    = 6位CRC校验值 CRC[5:0]
  *
  * 提取方式 (显式移位掩码):
- *   angle_data = (raw >> 9) & 0x3FFF    // 14-bit angle at [22:9]
+ *   angle_data = (raw >> 10) & 0x3FFF   // 14-bit angle at [23:10]
  *   crc_result = raw & 0x3F             // 6-bit CRC at [5:0]
  *   CRC输入    = raw >> 6               // 18-bit data input to CRC6
- *
-
  */
 
  static MT6701_SensorType mt6701 = {0};
- //DMA接收缓冲区
+ /* DMA接收缓冲区（3字节：24位SSI帧） */
  uint8_t mt6701_rx_buf[3] = {0};
  float elec_zero_offset = 0.0f;
 
@@ -63,7 +59,7 @@ extern SPI_HandleTypeDef hspi1;   /* main.c 中定义 */
  * 功能说明: 初始化MT6701传感器。
  * 形    参: 无。
  * 返 回 值: 无。
- * 说    明: 配置PD2为推挽输出作为CS片选信号，初始拉高。
+ * 说    明: 拉高CS并清零传感器状态；PD2方向由GPIO初始化代码配置。
 *********************************************************************************************************
 */
 void MT6701_Init(void)
@@ -80,7 +76,7 @@ void MT6701_Init(void)
  * 功能说明: 拉低CS并启动DMA+SPI接收3字节数据。
  * 形    参: 无。
  * 返 回 值: 无。
- * 说    明: 由TIM1 20kHz ISR中调用。DMA完成后由HAL_SPI_RxCpltCallback回调处理数据。
+ * 说    明: 由ADC1注入转换完成回调（20kHz）调用。DMA完成后由HAL_SPI_RxCpltCallback处理数据。
 *********************************************************************************************************
 */
 void MT6701_TriggerRead(void)
@@ -129,7 +125,7 @@ void MT6701_ProcessDMA(void)
     /* 无论CRC是否通过，使用本次数据计算角度 */
     mt6701.data_raw = raw;
 
-    /* 提取14位角度 [22:9]，转换为机械角度 [0, 2π] 弧度 */
+    /* 提取14位角度 [23:10]，转换为机械角度 [0, 2π] 弧度 */
     angle_cnt = (uint16_t)((mt6701.data_raw & MT6701_ANGLE_MASK) >> MT6701_ANGLE_SHIFT);
     mt6701.mech_angle = (float)angle_cnt * TWO_PI / (float)MT6701_COUNTER_MAX;
 
@@ -244,19 +240,18 @@ float Encoder_GetElecAngle(void)
 
 float motor_rad(void)
 {
-    float current_speed = MT6701_GetAngle();
+    float current_angle = MT6701_GetAngle();
     static float last_mach_speed = 0;
 
-    float mech_rad = (current_speed - last_mach_speed) / 0.001f;
-    last_mach_speed = current_speed;
+    float angle_delta = current_angle - last_mach_speed;
+    last_mach_speed = current_angle;
 
-    /* 回绕折返：角度 0<->2π 跳变时差分会是 ±2π，正常转速不可能超过半圈每毫秒，
-     * 超过 ±π 说明是回绕，修正回来（不修的话反转/过零瞬间速度会飙成巨大值） */
-    if (mech_rad >  PI) mech_rad -= TWO_PI;
-    if (mech_rad < -PI) mech_rad += TWO_PI;
+    /* 先在角度域修正 0<->2π 回绕，再除以采样周期换算角速度。 */
+    if (angle_delta >  PI) angle_delta -= TWO_PI;
+    if (angle_delta < -PI) angle_delta += TWO_PI;
 
-    //rad/s
-    float mech_speed = mech_rad * SPEED_DIRECTION;
+    /* rad/s */
+    float mech_speed = (angle_delta / 0.001f) * SPEED_DIRECTION;
 
     //rad/s -> RPM
     float Motor_RPM = mech_speed * 60 / TWO_PI;

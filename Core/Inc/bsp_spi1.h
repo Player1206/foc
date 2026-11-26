@@ -38,18 +38,17 @@ typedef struct {
 
 /*
  * MT6701 SSI 24位数据帧 (MSB先收到):
- *   raw[23]     = 错误/起始标志位 (正常=1)
- *   raw[22:9]   = 14位角度数据
- *   raw[8:5]    = 4位磁场状态
- *   raw[5:0]    = 6位CRC校验值
+ *   raw[23:10]  = 14位角度数据 D[13:0]
+ *   raw[9:6]    = 4位磁场状态 Mg[3:0]
+ *   raw[5:0]    = 6位CRC校验值 CRC[5:0]
  */
 
 /* 从24位raw值提取各字段的掩码 */
 #define MT6701_CRC_MASK         0x0000003FU   /* raw[5:0]   CRC6 */
-#define MT6701_ANGLE_MASK       0x007FE000U   /* raw[22:9]  14位角度 */
-#define MT6701_ANGLE_SHIFT      9U
-#define FILTER_COEFF            0.1f /* 滤波系数（必须带f，防double运算拖慢中断） */
-#define SPEED_DIRECTION  (1.0f)   /* 方向，开环正转看角度涨跌后定 ±1 */
+#define MT6701_ANGLE_MASK       0x00FFFC00U   /* raw[23:10] 14位角度 */
+#define MT6701_ANGLE_SHIFT      10U
+#define FILTER_COEFF            0.1f /* 滤波系数 */
+#define SPEED_DIRECTION  (1.0f)   /* 转速方向 */
 
 
 /* DMA接收缓冲区 (供HAL_SPI_Receive_DMA使用) */
@@ -57,7 +56,7 @@ extern uint8_t mt6701_rx_buf[3];
 
 /* 公有函数声明 */
 void  MT6701_Init(void);
-void  MT6701_TriggerRead(void);         /* 拉低CS + 启动DMA读取，由TIM1 ISR调用 */
+void  MT6701_TriggerRead(void);         /* 拉低CS + 启动DMA读取，由ADC1注入完成回调调用 */
 void  MT6701_ProcessDMA(void);          /* DMA完成后处理数据，由SPI回调调用 */
 float MT6701_GetAngle(void);
 

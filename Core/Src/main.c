@@ -18,8 +18,6 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
-#include "bsp_spi1.h"
-#include <stdio.h>
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -198,7 +196,8 @@ int main(void)
     //printf("%.3f\r\n", MT6701_GetAngle());
 
     /* 速度环调试输出：给定RPM、实测RPM、电流环iq给定 */
-    printf("%.1f, %.1f, %.3f\r\n", Target_speed, Actual_speed, foc_iq_ref);
+    //printf("%.1f, %.1f, %.3f\r\n", Target_speed, Actual_speed, foc_iq_ref);
+    printf("%.1f, %.1f, %.1f\r\n", Target_speed, Actual_speed, foc_IF_iq);
     //printf("%.1f, %.1f\n" foc_IF_iq)
 
     //printf("%.1f\n",motor_rad());
@@ -472,7 +471,7 @@ static void MX_SPI1_Init(void)
   hspi1.Init.Direction = SPI_DIRECTION_2LINES;
   hspi1.Init.DataSize = SPI_DATASIZE_8BIT;
   hspi1.Init.CLKPolarity = SPI_POLARITY_LOW;
-  hspi1.Init.CLKPhase = SPI_PHASE_1EDGE;
+  hspi1.Init.CLKPhase = SPI_PHASE_2EDGE;
   hspi1.Init.NSS = SPI_NSS_SOFT;
   hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_32;
   hspi1.Init.FirstBit = SPI_FIRSTBIT_MSB;
@@ -480,7 +479,7 @@ static void MX_SPI1_Init(void)
   hspi1.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
   hspi1.Init.CRCPolynomial = 7;
   hspi1.Init.CRCLength = SPI_CRC_LENGTH_DATASIZE;
-  hspi1.Init.NSSPMode = SPI_NSS_PULSE_ENABLE;
+  hspi1.Init.NSSPMode = SPI_NSS_PULSE_DISABLE;
   if (HAL_SPI_Init(&hspi1) != HAL_OK)
   {
     Error_Handler();
