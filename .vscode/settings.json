@@ -3,6 +3,10 @@
     "cmake.configureArgs": [
         "-DCMAKE_COMMAND=cube-cmake"
     ],
+    "git.autofetch": true,
+    "git.autofetchPeriod": 180,
+    "git.confirmSync": false,
+    "git.postCommitCommand": "sync",
     "cmake.preferredGenerators": [
         "Ninja"
     ],

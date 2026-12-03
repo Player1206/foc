@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="第 1 页" id="BlInLjxUYSURupjU1Ty7">
+    <mxGraphModel dx="1715" dy="1351" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="3300" pageHeight="2339" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-36" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=3;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="" vertex="1">
+          <mxGeometry height="670" width="1430" x="280" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-13" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-12">
+          <mxGeometry relative="1" x="0.2364" as="geometry">
+            <Array as="points">
+              <mxPoint x="355" y="320" />
+              <mxPoint x="455" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Channel1&lt;div&gt;PWM U&lt;/div&gt;" vertex="1">
+          <mxGeometry height="40" width="90" x="310" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-14" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Channel2&lt;div&gt;PWM V&lt;/div&gt;" vertex="1">
+          <mxGeometry height="40" width="90" x="410" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-15" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-12">
+          <mxGeometry relative="1" x="0.2545" as="geometry">
+            <Array as="points">
+              <mxPoint x="555" y="320" />
+              <mxPoint x="455" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Channel3&lt;div&gt;PWM W&lt;/div&gt;" vertex="1">
+          <mxGeometry height="40" width="90" x="510" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-17" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Channel4&lt;div&gt;Compare&lt;/div&gt;" vertex="1">
+          <mxGeometry height="40" width="90" x="610" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-49" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="tBtSR1x7HsOPccpaRIxj-48" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=3;" value="FD6288Q" vertex="1">
+          <mxGeometry height="60" width="120" x="395" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-20" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="839.6666666666667" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-21" connectable="0" parent="Uri5JRmwNAsRcofMXMsd-20" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="注入完成中断" vertex="1">
+          <mxGeometry height="30" relative="1" width="80" x="-0.336" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-30" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=3;" value="ADC1 JEOC" vertex="1">
+          <mxGeometry height="50" width="100" x="790" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-18" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="比较匹配事件" vertex="1">
+          <mxGeometry height="30" width="90" x="700" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-19" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="Rank注入" vertex="1">
+          <mxGeometry height="30" width="60" x="810" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-25" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=3;" value="&lt;div&gt;SPI1 DMA&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="100" x="790" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-31" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-12" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-21" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.25;entryY=1;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" x="0.0182" as="geometry">
+            <mxPoint x="890" y="431.25" as="sourcePoint" />
+            <mxPoint x="990" y="8.75" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-24" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=3;" value="SPI回调计算数据" vertex="1">
+          <mxGeometry height="50" width="100" x="790" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-26" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="采集三字节" vertex="1">
+          <mxGeometry height="30" width="70" x="850" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-18" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="tBtSR1x7HsOPccpaRIxj-4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-29" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=3;arcSize=9;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="" vertex="1">
+          <mxGeometry height="370" width="590" x="1030" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-32" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="电角度" vertex="1">
+          <mxGeometry height="30" width="60" x="855" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-33" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="三相电流" vertex="1">
+          <mxGeometry height="30" width="60" x="900" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-20" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-29" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-42" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=3;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="" vertex="1">
+          <mxGeometry height="160" width="120" x="960" y="-150" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-34" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=3;" value="计算当前RPM&lt;div&gt;计算速度PI&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="100" x="970" y="-95" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-55" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-51" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-54">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-51" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=3;" value="Clarke变换" vertex="1">
+          <mxGeometry height="50" width="100" x="1220" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-58" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-54" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-57">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-54" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=3;" value="Park变换" vertex="1">
+          <mxGeometry height="50" width="100" x="1220" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-56" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="i_alpha、i_beta" vertex="1">
+          <mxGeometry height="30" width="100" x="1270" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-2" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-57" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="tBtSR1x7HsOPccpaRIxj-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-57" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=3;" value="电流环PI" vertex="1">
+          <mxGeometry height="50" width="100" x="1220" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-59" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="实际i_q、i_d" vertex="1">
+          <mxGeometry height="30" width="100" x="1270" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-62" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;电流环PI&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="100" x="1310" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-66" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-63" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-54" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-63" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="电角度" vertex="1">
+          <mxGeometry height="30" width="60" x="1080" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-65" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-64" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-51" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-64" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="三相电流" vertex="1">
+          <mxGeometry height="30" width="60" x="1080" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-67" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="转矩电流i_q" vertex="1">
+          <mxGeometry height="30" width="80" x="1330" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-69" edge="1" parent="1" source="Uri5JRmwNAsRcofMXMsd-68" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-57" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Uri5JRmwNAsRcofMXMsd-68" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="目标i_q、i_d" vertex="1">
+          <mxGeometry height="30" width="80" x="1070" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=3;" value="反Park变换" vertex="1">
+          <mxGeometry height="50" width="100" x="1220" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="V_q、V_d" vertex="1">
+          <mxGeometry height="30" width="90" x="1275" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-26" edge="1" parent="1" source="tBtSR1x7HsOPccpaRIxj-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-8">
+          <mxGeometry relative="1" x="-0.0662" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="695" />
+              <mxPoint x="300" y="170" />
+              <mxPoint x="355" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=3;" value="SVPWM" vertex="1">
+          <mxGeometry height="50" width="100" x="1275" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-5" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="为什么电流PI得到输出是电压，因为电流是电压的因变量" vertex="1">
+          <mxGeometry height="30" width="165" x="1080" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-6" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="&lt;div&gt;速度 PI 根据目标转速与实际转速的差值，&lt;/div&gt;&lt;div&gt;输出转矩电流 Iq_ref。&lt;/div&gt;&lt;div&gt;当 Id=0、磁路近似线性时：&lt;/div&gt;&lt;div&gt;Te ≈ Kt × Iq&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="370" x="950" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-8" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="差分求速，输入量电角度" vertex="1">
+          <mxGeometry height="30" width="140" x="850" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-24" edge="1" parent="1" source="tBtSR1x7HsOPccpaRIxj-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=3;" value="MT6701" vertex="1">
+          <mxGeometry height="50" width="100" x="655" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-13" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;触发&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="930" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-35" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="判断扇区、找合成矢量、计算合成时间、输出对应通道占空比" vertex="1">
+          <mxGeometry height="30" width="370" x="640" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-37" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="&lt;font style=&quot;font-size: 40px;&quot;&gt;TIM1&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 40px;&quot;&gt;20khz&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 40px;&quot;&gt;50us&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="70" x="360" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-38" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="&lt;font style=&quot;font-size: 25px;&quot;&gt;TIM3&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 25px;&quot;&gt;100hz&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 25px;&quot;&gt;10ms&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="10" width="260" x="780" y="-80" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-39" edge="1" parent="1" source="tBtSR1x7HsOPccpaRIxj-38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="tBtSR1x7HsOPccpaRIxj-38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-42" edge="1" parent="1" source="tBtSR1x7HsOPccpaRIxj-41" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="tBtSR1x7HsOPccpaRIxj-1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-41" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="电角度" vertex="1">
+          <mxGeometry height="30" width="60" x="1090" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-45" edge="1" parent="1" source="tBtSR1x7HsOPccpaRIxj-43" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1250" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-43" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="显式电流i_d" vertex="1">
+          <mxGeometry height="30" width="80" x="1210" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-54" edge="1" parent="1" source="tBtSR1x7HsOPccpaRIxj-48" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="tBtSR1x7HsOPccpaRIxj-53" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-48" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=3;" value="三相逆变器" vertex="1">
+          <mxGeometry height="60" width="120" x="395" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-51" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="栅极驱动&lt;div&gt;死区保护&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="120" x="435" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-52" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="CNT ＞= CCR4" vertex="1">
+          <mxGeometry height="30" width="90" x="700" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-53" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=3;" value="电机" vertex="1">
+          <mxGeometry height="60" width="120" x="395" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-60" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;strokeWidth=4;" value="三路互补PWM" vertex="1">
+          <mxGeometry height="30" width="90" x="450" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-61" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-9" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.375" as="geometry">
+            <mxPoint x="350" y="170" as="sourcePoint" />
+            <mxPoint x="460" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-62" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Uri5JRmwNAsRcofMXMsd-10" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.1852" as="geometry">
+            <mxPoint x="450" y="170" as="sourcePoint" />
+            <mxPoint x="570" y="130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tBtSR1x7HsOPccpaRIxj-63" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;b&gt;Q：&lt;/b&gt;为什么电流环调参时，堵转出现较好跟随，而空载时无法跟随&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;&lt;b&gt;A：&lt;/b&gt;转子磁铁旋转经过定子线圈时，会在绕组中感应出电压。这个电压的方向通常会阻碍原来的驱动电流，所以叫“反电动势”。&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;反电动势E&amp;nbsp;&lt;span style=&quot;text-align: center; background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;≈ KΩ&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;堵转时 转速 = 0 Ω = 0&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;空载时&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;目标 Iq 不变 &lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;→ 电机加速&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;→ 反电动势增加&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;→ 可用于产生电流的电压减少&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;→ 实际 Iq 降低&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br style=&quot;text-align: center;&quot;&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="235" x="1370" y="360" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
