@@ -127,11 +127,12 @@ int main(void)
   //等待电流标定
   HAL_Delay(100);
 
-  Encoder_CalibOffset();
-  Encoder_GetElecAngle();
-
   BSP_TIM3_RegisterCallback(Speed_Loop_Tick);
   HAL_TIM_Base_Start_IT(&htim3);
+
+  Encoder_CalibOffset();
+  Encoder_CalibDirection();   /* 官方式方向自动标定：正扫/反扫电角度判方向 */
+  Encoder_GetElecAngle();
 
   /* USER CODE END 2 */
 
@@ -148,26 +149,41 @@ int main(void)
     Key_Event_t key_ev = BSP_Key_GetEvent();
     switch (key_ev)
     {
-        case KEY1_PRESS:                  /* K1: 启停 */
-            printf("[KEY] K1 press\r\n");
-            motor_state = !motor_state; // 切换电机状态
+        case KEY1_PRESS:                  /* K1: 电流环启停 */
+            motor_state = !motor_state;
             break;
-        case KEY2_PRESS:                  /* K2: 运行中重做零偏标定（验证标定修复用，标定时转子会被拧动） */
-            printf("[KEY] K2: recalib start\r\n");
+        case KEY2_PRESS:                  /* K2: 重新标定零偏和方向 */
+            printf("[IQ] recalibration start\r\n");
             Encoder_CalibOffset();
-            printf("[KEY] K2: recalib done\r\n");
+            Encoder_CalibDirection();
+            printf("[IQ] recalibration done, dir=%.0f offset=%.3f\r\n",
+                   enc_direction, elec_zero_offset);
             break;
-        case KEY3_PRESS:                  /* K3: 速度 +100 RPM */
-            printf("[KEY] K3 press\r\n");
-            Target_speed += 100.0f;       /* 增加速度环给定 */
-            if (Target_speed > 3000.0f)   /* 上限 3000 RPM，按电机铭牌调整 */
-                Target_speed = 3000.0f;
+        case KEY3_PRESS:                  /* K3: Iq 目标 +0.05 A */
+            foc_IF_iq += 0.1f;
+            Target_speed += 50.0f;
+            if(Target_speed > 1000.0f)
+            {
+                Target_speed = 1000.0f;
+            }
+            if (foc_IF_iq > 0.8f)
+            {
+                foc_IF_iq = 0.80f;
+            }
+            printf("[IQ] target=%.3f\r\n", foc_IF_iq);
             break;
-        case KEY4_PRESS:                  /* K4: 速度 -100 RPM */
-            printf("[KEY] K4 press\r\n");
-            Target_speed -= 100.0f;       /* 减小速度环给定 */
-            if (Target_speed < 0.0f)      /* 先禁负速：方向未验证前防反转失控 */
-                Target_speed = 0.0f;
+        case KEY4_PRESS:                  /* K4: Iq 目标 -0.05 A */
+            foc_IF_iq -= 0.1f;
+            Target_speed -= 50.0f;
+            if(Target_speed < -1000.0f)
+            {
+                Target_speed = -1000.0f;
+            }
+            if (foc_IF_iq < -0.80f)
+            {
+                foc_IF_iq = -0.80f;
+            }
+            printf("[IQ] target=%.3f\r\n", foc_IF_iq);
             break;
         default:
             break;
@@ -193,15 +209,16 @@ int main(void)
       //printf("\r\n");
     }
 
-    //printf("%.3f\r\n", MT6701_GetAngle());
-
-    /* 速度环调试输出：给定RPM、实测RPM、电流环iq给定 */
-    //printf("%.1f, %.1f, %.3f\r\n", Target_speed, Actual_speed, foc_iq_ref);
-    printf("%.1f, %.1f, %.1f\r\n", Target_speed, Actual_speed, foc_IF_iq);
-    //printf("%.1f, %.1f\n" foc_IF_iq)
-
-    //printf("%.1f\n",motor_rad());
-    //printf("%.1f\n",Encoder_GetElecAngle());
+    printf("%.3f, %.3f, %.3f, %.3f, %.3f\r\n",Target_speed, Actual_speed, foc_iq_ref, foc_iq_meas, SpeedPID.integral);
+    /*printf("%u,%.3f,%.3f,%.3f,%.1f,%.3f,%.3f,%.3f\r\n",
+           (unsigned int)motor_state,
+           foc_IF_iq,
+           foc_iq_meas,
+           foc_id_meas,
+           Encoder_GetElecAngle() * 57.2957795f,
+           current_a,
+           current_b,
+           current_c);*/
 
     HAL_Delay(100);
   }
@@ -650,7 +667,7 @@ static void MX_TIM3_Init(void)
 
   /* USER CODE END TIM3_Init 1 */
   htim3.Instance = TIM3;
-  htim3.Init.Prescaler = 9;
+  htim3.Init.Prescaler = 99;
   htim3.Init.CounterMode = TIM_COUNTERMODE_UP;
   htim3.Init.Period = 16999;
   htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;

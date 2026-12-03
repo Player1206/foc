@@ -35,6 +35,10 @@
     float output_limit;        // 输出限幅
 } PID_Init;
 
+    extern PID_Init SpeedPID;  /* 速度环 PID 参数 */
+    extern PID_Init electricity_Iq_PID;  /* 电流环 iq PID 参数 */
+    extern PID_Init electricity_Id_PID;  /* 电流环 id PID 参数 */
+
 /* 通用PID计算：pid->Target 为给定，actual 为反馈，返回限幅后的输出 */
 float PID_Calculate(PID_Init *pid, float actual);
 

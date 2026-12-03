@@ -37,6 +37,8 @@
     #define TWO_BY_SQRT3    (1.15470054f)   /* 2/√3，宏名不能以数字开头 */
     #define ONE_BY_SQRT3    (0.57735027f)   /* 1/√3，Clarke β 分量系数 */
 
+    
+
     extern uint16_t motor_state;
     extern volatile float target_frequency;
     extern uint16_t motor_sector;

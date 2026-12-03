@@ -66,9 +66,9 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
         }
 
         // 计算校准后的电流值
-        current_a = (raw_a - offset_a) * ADC1_LSB;
-        current_b = (raw_b - offset_b) * ADC1_LSB;
-        current_c = (raw_c - offset_c) * ADC1_LSB;
+        current_a = -(raw_c - offset_c) * ADC1_LSB;//(raw_a - offset_a) * ADC1_LSB;
+        current_b = -(raw_b - offset_b) * ADC1_LSB;
+        current_c = -(raw_a - offset_a) * ADC1_LSB;//raw_c - offset_c) * ADC1_LSB;
 
         /*
             共模误差扣除：KCL ia+ib+ic 恒为0，

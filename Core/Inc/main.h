@@ -104,7 +104,13 @@ void Error_Handler(void);
 #define ENC_MISO_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
+#define Motor_Rs 5.9842254066f;  //相线电阻
+#define Motor_Ld 0.00075569f;    //D轴电感
+#define Motor_Lq 0.00088331f;    //Q轴电感
+#define Motor_Flux 0.0080110757f; //电机磁链
 
+#define Motor_B  0.00028043f;    //电机粘性阻尼
+#define Motor_J  0.00028043f;    //电机磁链
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus
