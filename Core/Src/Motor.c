@@ -125,8 +125,7 @@ void Motor_Update(void)
     }
 }
 
-/* 输出级：闭环电流环把 αβ 电压矢量调制成三相 CCR
- * （原开环 DDS 逻辑已退役，Motor_Update() 保留作参考） */
+/* SVPWM：闭环电流环把 αβ 电压矢量调制成三相 CCR*/
 void Motor_Update_SVPWM(float V_alpha, float V_beta)
 {
     float duty_u, duty_v, duty_w;

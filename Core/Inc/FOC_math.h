@@ -23,8 +23,6 @@
     #endif
 
 
-    
-
     extern volatile float Target_speed;     /* 速度环给定 (RPM)，主循环写/100Hz ISR读 */
     extern volatile float Actual_speed;     /* 实测转速 (RPM，低通后) */
     extern volatile float foc_iq_ref;       /* 速度环输出 = 电流环 iq 给定 (A) */

@@ -43,8 +43,8 @@ PID_Init electricity_Id_PID = {
 
 volatile float foc_iq_ref = 0.0f;   /* 速度环输出，闭环后由 20kHz 电流环读取 */
 volatile float foc_IF_iq = 0.0f;
-volatile float foc_iq_meas = 0.0f;  /* 实测 i_q，调试打印用 */
-volatile float foc_id_meas = 0.0f;  /* 实测 i_d，调试打印用 */
+volatile float foc_iq_meas = 0.0f;
+volatile float foc_id_meas = 0.0f;
 
 static void SpeedPID_Reset(void)
 {
@@ -160,7 +160,7 @@ void ElectricityPID_Calculate(void)
 
 /* 注册到 TIM3 100Hz 节拍的包装函数
  * 标定期间（方向/零偏标定）挂起：防止速度环每拍清空测速窗口，
- * 破坏 Encoder_CalibDirection 的脉冲统计 */
+ * 否则会导致转子转速漂移，导致 dq 坐标系与磁极错位，*/
 void Speed_Loop_Tick(void)
 {
     if (foc_calibrating || !motor_state)
