@@ -3,6 +3,15 @@
 #include "stm32g4xx_hal_def.h"
 #include "stm32g4xx_hal_fdcan.h"
 
+#define BSP_CAN_QUERE_SIZE 32
+
+static BSP_CAN_FrameTypeDef can_rx_queue[BSP_CAN_QUERE_SIZE];
+static volatile uint32_t can_rx_head = 0;
+static volatile uint32_t can_rx_tail = 0;
+static volatile uint32_t can_rx_drop_count = 0;
+
+static void BSP_CAN_PushRx(uint32_t id, const uint8_t *data, uint8_t length);
+
 void BSP_CAN_Init(void)
 {
     FDCAN_FilterTypeDef can_filter = {0};
@@ -102,28 +111,53 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
             rx_length = 8U;
         }
 
-        CAN_Application_OnReceive(rx_header.Identifier, rx_data, rx_length);
+        BSP_CAN_PushRx(rx_header.Identifier, rx_data, rx_length);
     }
 }
 
-void CAN_Application_OnReceive(uint32_t id, uint8_t *data, uint8_t len)
+static void BSP_CAN_PushRx(uint32_t id, const uint8_t *data, uint8_t length)//写入队列
 {
-    /* 用户应用层处理接收到的 CAN 数据 */
-    printf("Received CAN message: ID=0x%03lX, Length=%u, Data=", (unsigned long)id, (unsigned int)len);
-    for (uint8_t i = 0; i < len; i++)
+    uint32_t head = can_rx_head;
+    uint32_t next = (head + 1U) % BSP_CAN_QUERE_SIZE;
+    uint8_t i;
+
+    if (next == can_rx_tail)
     {
-    printf("%02X ", (unsigned int)data[i]);
+        can_rx_drop_count++;
+        return;
     }
 
-    printf("\r\n");
+    can_rx_queue[head].Id = id;
+    can_rx_queue[head].Length = length;
 
-    uint8_t Reply_data[8] = {
-        0x11, 0x33, 0x22, 0x55, 0x44, 0x66, 0x77, 0x88
-    };
-
-    if (BSP_CAN_Send(0x213, Reply_data, 8) != HAL_OK)
+    for (i = 0U; i < length; i++)
     {
-        Error_Handler();
+        can_rx_queue[head].Data[i] = data[i];
     }
-    printf("\r\n");
+
+    __DMB();
+    can_rx_head = next;
+}
+
+bool BSP_CAN_Read(BSP_CAN_FrameTypeDef *frame)
+{
+    uint32_t tail;
+
+    if (frame == NULL)
+    {
+        return false;
+    }
+
+    tail = can_rx_tail;
+
+    if (tail == can_rx_head)
+    {
+        return false;
+    }
+
+    *frame = can_rx_queue[tail];
+
+    __DMB();
+    can_rx_tail = (tail + 1U) % BSP_CAN_QUERE_SIZE;
+    return true;
 }
