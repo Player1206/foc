@@ -29,6 +29,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "UserFoc.h"
+#include "bsp_can.h"
+#include "can_test.h"
 
 /* USER CODE END Includes */
 
@@ -104,18 +106,21 @@ int main(void)
   MX_FDCAN2_Init();
   /* USER CODE BEGIN 2 */
   UserFoc_Init();
-
+  BSP_CAN_Init();
+  HAL_TIM_Base_Start_IT(&htim2);  /* CAN 节拍 1kHz */
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  printf("[IQ] FOC start\r\n");
   while (1)
   {
     
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    UserFoc_Process();
+    
+    //UserFoc_Process();
   }
 
 
@@ -173,6 +178,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
     if (htim->Instance == TIM2)
     {
        BSP_TIM2_InvokeTick();
+       CAN_Test_Process();
     }
     else if (htim->Instance == TIM3)
     {

@@ -37,6 +37,10 @@ add_subdirectory(cmake/stm32cubemx)
 # Add application-level FOC sources
 add_subdirectory(Core/user_foc)
 
+# Add CANopen module (protocol stack + bsp)
+add_subdirectory(Core/CANopen)
+
+
 # Link directories setup
 target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined library search paths
@@ -70,8 +74,8 @@ target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
 # Add linked libraries
 target_link_libraries(${CMAKE_PROJECT_NAME}
     user_foc
+    canopen
     stm32cubemx
-
 
     # Add user defined libraries
 )
