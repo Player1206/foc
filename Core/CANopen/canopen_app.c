@@ -17,18 +17,19 @@
 
 void CANopen_App_Init(void)
 {
-    CanFestivalTimer_Init();
+    CanFestivalTimer_Init(); // 初始化定时器，定时器中断回调函数中调用 CanFestivalTimer_Tick()。
 
-    if (canInit(&FocSlave_Data, CANOPEN_BITRATE) == 0U)
+    if (canInit(&FocSlave_Data, CANOPEN_BITRATE) == 0U)   //初始化CANopen
     {
         Error_Handler();
     }
 
     setNodeId(&FocSlave_Data, CANOPEN_NODE_ID);
+    //初始化通信状态 自动进入 Pre-operational 状态 发送 NMT 状态机消息
     (void)setState(&FocSlave_Data, Initialisation);
 }
 
-void CANopen_App_Process(void)
+void CANopen_App_Process(void)      // 处理CANopen消息
 {
     CanFestivalTimer_Process();
     CanFestival_CAN_Process();
