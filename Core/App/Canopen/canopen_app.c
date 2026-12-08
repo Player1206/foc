@@ -16,6 +16,7 @@
 
 #define CANOPEN_NODE_ID      1U
 #define CANOPEN_BITRATE      500000U
+#define CANOPEN_SUPPORTED_DRIVE_MODES  (1UL << 8)
 
 void CANopen_App_Init(void)
 {
@@ -27,6 +28,7 @@ void CANopen_App_Init(void)
     }
 
     setNodeId(&FocSlave_Data, CANOPEN_NODE_ID);
+    Supported_drive_modes = CANOPEN_SUPPORTED_DRIVE_MODES;
 
     /*
     初始化通信状态

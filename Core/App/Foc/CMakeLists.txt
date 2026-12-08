@@ -4,6 +4,7 @@ add_library(user_foc STATIC
     FOC_math.c
     Motor.c
     PID.c
+    Cia402.c
 )
 
 target_include_directories(user_foc PUBLIC

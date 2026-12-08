@@ -19,6 +19,14 @@ UNS32 SlaveMap10 = 0x0;		/* Mapped at index 0x2009, subindex 0x00 */
 UNS16 SlaveMap11 = 0x0;		/* Mapped at index 0x200A, subindex 0x00 */
 INTEGER16 SlaveMap12 = 0x0;		/* Mapped at index 0x200B, subindex 0x00 */
 INTEGER16 SlaveMap13 = 0x4D2;		/* Mapped at index 0x200C, subindex 0x00 */
+UNS16 Controlword = 0x0;		/* Mapped at index 0x6040, subindex 0x00 */
+UNS16 Statusword = 0x0;		/* Mapped at index 0x6041, subindex 0x00 */
+INTEGER8 Modes_of_operation = 0x0;		/* Mapped at index 0x6060, subindex 0x00 */
+INTEGER8 Modes_of_operation_display = 0x0;		/* Mapped at index 0x6061, subindex 0x00 */
+INTEGER32 Velocity_actual_value = 0x0;		/* Mapped at index 0x606C, subindex 0x00 */
+INTEGER16 Current_actual_value = 0x0;		/* Mapped at index 0x6078, subindex 0x00 */
+INTEGER32 Target_velocity = 0x0;		/* Mapped at index 0x60FF, subindex 0x00 */
+UNS32 Supported_drive_modes = 0x0;		/* Mapped at index 0x6502, subindex 0x00 */
 
 /**************************************************************************/
 /* Declaration of value range types                                       */
@@ -213,9 +221,9 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
                     UNS8 FocSlave_highestSubIndex_obj1600 = 3; /* number of subindex - 1*/
                     UNS32 FocSlave_obj1600[] = 
                     {
-                      0x20000020,	/* 536870944 */
-                      0x20020010,	/* 537002000 */
-                      0x20040008	/* 537133064 */
+                      0x60400010,	/* 1614807056 */
+                      0x60600008,	/* 1616904200 */
+                      0x60FF0020	/* 1627324448 */
                     };
                     subindex FocSlave_Index1600[] = 
                      {
@@ -262,17 +270,19 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
                      };
 
 /* index 0x1A00 :   Transmit PDO 1 Mapping. */
-                    UNS8 FocSlave_highestSubIndex_obj1A00 = 2; /* number of subindex - 1*/
+                    UNS8 FocSlave_highestSubIndex_obj1A00 = 3; /* number of subindex - 1*/
                     UNS32 FocSlave_obj1A00[] = 
                     {
-                      0x20010020,	/* 536936480 */
-                      0x20030010	/* 537067536 */
+                      0x60410010,	/* 1614872592 */
+                      0x60610008,	/* 1616969736 */
+                      0x606C0020	/* 1617690656 */
                     };
                     subindex FocSlave_Index1A00[] = 
                      {
                        { RW, uint8, sizeof (UNS8), (void*)&FocSlave_highestSubIndex_obj1A00, NULL },
                        { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A00[0], NULL },
-                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A00[1], NULL }
+                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A00[1], NULL },
+                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A00[2], NULL }
                      };
 
 /* index 0x1A01 :   Transmit PDO 2 Mapping. */
@@ -369,6 +379,54 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
                        { RW, int16, sizeof (INTEGER16), (void*)&SlaveMap13, NULL }
                      };
 
+/* index 0x6040 :   Mapped variable Controlword */
+                    subindex FocSlave_Index6040[] = 
+                     {
+                       { RW, uint16, sizeof (UNS16), (void*)&Controlword, NULL }
+                     };
+
+/* index 0x6041 :   Mapped variable Statusword */
+                    subindex FocSlave_Index6041[] = 
+                     {
+                       { RO, uint16, sizeof (UNS16), (void*)&Statusword, NULL }
+                     };
+
+/* index 0x6060 :   Mapped variable Modes of operation */
+                    subindex FocSlave_Index6060[] = 
+                     {
+                       { RW, int8, sizeof (INTEGER8), (void*)&Modes_of_operation, NULL }
+                     };
+
+/* index 0x6061 :   Mapped variable Modes of operation display */
+                    subindex FocSlave_Index6061[] = 
+                     {
+                       { RO, int8, sizeof (INTEGER8), (void*)&Modes_of_operation_display, NULL }
+                     };
+
+/* index 0x606C :   Mapped variable Velocity actual value */
+                    subindex FocSlave_Index606C[] = 
+                     {
+                       { RO, int32, sizeof (INTEGER32), (void*)&Velocity_actual_value, NULL }
+                     };
+
+/* index 0x6078 :   Mapped variable Current actual value */
+                    subindex FocSlave_Index6078[] = 
+                     {
+                       { RO, int16, sizeof (INTEGER16), (void*)&Current_actual_value, NULL }
+                     };
+
+/* index 0x60FF :   Mapped variable Target velocity */
+                    subindex FocSlave_Index60FF[] = 
+                     {
+                       { RW, int32, sizeof (INTEGER32), (void*)&Target_velocity, NULL }
+                     };
+
+/* index 0x6502 :   Mapped variable Supported drive modes */
+                    subindex FocSlave_Index6502[] = 
+                     {
+                       { RO, uint32, sizeof (UNS32), (void*)&Supported_drive_modes, NULL }
+                     };
+
 /**************************************************************************/
 /* Declaration of pointed variables                                       */
 /**************************************************************************/
@@ -405,6 +463,14 @@ const indextable FocSlave_objdict[] =
   { (subindex*)FocSlave_Index200A,sizeof(FocSlave_Index200A)/sizeof(FocSlave_Index200A[0]), 0x200A},
   { (subindex*)FocSlave_Index200B,sizeof(FocSlave_Index200B)/sizeof(FocSlave_Index200B[0]), 0x200B},
   { (subindex*)FocSlave_Index200C,sizeof(FocSlave_Index200C)/sizeof(FocSlave_Index200C[0]), 0x200C},
+  { (subindex*)FocSlave_Index6040,sizeof(FocSlave_Index6040)/sizeof(FocSlave_Index6040[0]), 0x6040},
+  { (subindex*)FocSlave_Index6041,sizeof(FocSlave_Index6041)/sizeof(FocSlave_Index6041[0]), 0x6041},
+  { (subindex*)FocSlave_Index6060,sizeof(FocSlave_Index6060)/sizeof(FocSlave_Index6060[0]), 0x6060},
+  { (subindex*)FocSlave_Index6061,sizeof(FocSlave_Index6061)/sizeof(FocSlave_Index6061[0]), 0x6061},
+  { (subindex*)FocSlave_Index606C,sizeof(FocSlave_Index606C)/sizeof(FocSlave_Index606C[0]), 0x606C},
+  { (subindex*)FocSlave_Index6078,sizeof(FocSlave_Index6078)/sizeof(FocSlave_Index6078[0]), 0x6078},
+  { (subindex*)FocSlave_Index60FF,sizeof(FocSlave_Index60FF)/sizeof(FocSlave_Index60FF[0]), 0x60FF},
+  { (subindex*)FocSlave_Index6502,sizeof(FocSlave_Index6502)/sizeof(FocSlave_Index6502[0]), 0x6502},
 };
 
 const indextable * FocSlave_scanIndexOD (CO_Data *d, UNS16 wIndex, UNS32 * errorCode)
@@ -442,6 +508,14 @@ const indextable * FocSlave_scanIndexOD (CO_Data *d, UNS16 wIndex, UNS32 * error
 		case 0x200A: i = 27;break;
 		case 0x200B: i = 28;break;
 		case 0x200C: i = 29;break;
+		case 0x6040: i = 30;break;
+		case 0x6041: i = 31;break;
+		case 0x6060: i = 32;break;
+		case 0x6061: i = 33;break;
+		case 0x606C: i = 34;break;
+		case 0x6078: i = 35;break;
+		case 0x60FF: i = 36;break;
+		case 0x6502: i = 37;break;
 		default:
 			*errorCode = OD_NO_SUCH_OBJECT;
 			return NULL;

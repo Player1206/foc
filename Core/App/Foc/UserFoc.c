@@ -4,6 +4,7 @@
 #include "Motor.h"
 #include "FOC_math.h"
 #include "FocEncoder.h"
+#include "Cia402.h"
 #include "bsp_adc1.h"
 #include "bsp_key.h"
 #include "bsp_spi1.h"
@@ -33,6 +34,8 @@ void UserFoc_Init(void)
     Encoder_CalibOffset();
     Encoder_CalibDirection();
     (void)Encoder_GetElecAngle();
+
+    Cia402_Init();
 }
 
 /*

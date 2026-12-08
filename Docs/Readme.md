@@ -33,6 +33,7 @@ Core/
 │   ├── Foc/
 │   │   ├── UserFoc.c/.h
 │   │   ├── FocEncoder.c/.h
+│   │   ├── Cia402.c/.h
 │   │   ├── FOC_math.c/.h
 │   │   ├── Motor.c/.h
 │   │   ├── PID.c/.h
@@ -71,6 +72,7 @@ Core/
 - 保持 FOC 控制算法和现有全局变量接口。
 - `UserFoc.c` 负责应用初始化、主循环处理和 ADC 中断中的控制链编排。
 - `FocEncoder.c` 负责编码器零偏、方向、电角度和 RPM 计算。
+- `Cia402.c` 负责 CSV 模式的 Controlword/Statusword 状态机。
 - `FOC_math.c` 负责电流环和速度环。
 - `Motor.c` 负责 SVPWM 和 PWM 输出。
 
@@ -135,9 +137,9 @@ ADC1 JEOC 中断
 ## 5. 当前边界
 
 - CANopen RPDO/TPDO 和对象字典映射不变。
-- FOC 控制算法和全局变量接口不变。
-- 通信超时、CiA402、EtherCAT 和长期回调架构仍未接入。
-- 编译验证：`foc.elf` 链接成功，RAM 18936 B，FLASH 100216 B。
+- 最小 CiA402 CSV 状态机已接入电机使能链。
+- 通信超时、完整 CiA402 故障体系、EtherCAT 和长期回调架构仍未接入。
+- 编译验证：`foc.elf` 链接成功，RAM 19112 B，FLASH 101828 B。
 
 上板后仍需复测编码器标定、RPDO `0x201`、TPDO `0x181` 和
 Heartbeat `0x701`。

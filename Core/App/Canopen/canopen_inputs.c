@@ -1,73 +1,82 @@
 #include "canopen_inputs.h"
+#include "Cia402.h"
 
-#define CANOPEN_MIN_SPEED_RPM 0.0f
-#define CANOPEN_MAX_SPEED_RPM 3000.0f
-#define CANOPEN_MIN_CURRENT_MA 0.0f
-#define CANOPEN_MAX_CURRENT_MA 1000.0f
+#define CANOPEN_MIN_SPEED_RPM   (-3000.0f)
+#define CANOPEN_MAX_SPEED_RPM   3000.0f
 
-// 限制浮点数的范围
 static float CANopen_ClampFloat(float value, float min, float max)
 {
     if (value < min)
     {
         return min;
     }
-    else if (value > max)
+    if (value > max)
     {
         return max;
     }
-    else
-    {
-        return value;
-    }
+    return value;
+}
+
+static void CANopen_StopDrive(void)
+{
+    motor_state = 0U;
+    Target_speed = 0.0f;
+    foc_IF_iq = 0.0f;
+}
+
+static void CANopen_UpdateCia402Objects(void)
+{
+    Statusword = Cia402_GetStatusword();
+    Modes_of_operation_display = Cia402_GetModeDisplay();
 }
 
 void CANopen_Inputs_Process(void)
 {
-    float target_speed_rpm;
-    float target_current_ma;
-    float target_current_a;
+    float speed_setpoint;
 
-    /* Only Operational nodes may enable the drive. */
-    if(getState(&FocSlave_Data) != Operational)
+    /* NMT only enables communication. CiA402 separately enables the drive. */
+    if (getState(&FocSlave_Data) != Operational)
     {
-        motor_state = 0U;
-        Target_speed = 0.0f;
-        foc_IF_iq = 0.0f;
+        Cia402_ForceDisabled();
+        CANopen_UpdateCia402Objects();
+        CANopen_StopDrive();
         return;
     }
 
-    /* Never enable the power stage while encoder calibration is active. */
+    Cia402_Update(Controlword, Modes_of_operation);
+
+    /* Calibration takes priority and requires a new CiA402 enable sequence. */
     if (foc_calibrating)
     {
-        motor_state = 0U;
+        Cia402_ForceDisabled();
+        CANopen_UpdateCia402Objects();
+        CANopen_StopDrive();
         return;
     }
 
-    if (Motor_Enable == 0U)
+    CANopen_UpdateCia402Objects();
+
+    if (!Cia402_IsOperationEnabled())
     {
-        motor_state = 0U;
+        CANopen_StopDrive();
+        return;
+    }
+
+    /* Ctrl bit8 Halt keeps the drive enabled while forcing zero speed. */
+    if ((Controlword & 0x0100U) != 0U)
+    {
+        motor_state = 1U;
         Target_speed = 0.0f;
         foc_IF_iq = 0.0f;
         return;
     }
 
-    motor_state = 1U;
-
-    target_speed_rpm = TargetSpeed_RPM;
-    target_speed_rpm = CANopen_ClampFloat(
-        target_speed_rpm,
+    speed_setpoint = CANopen_ClampFloat(
+        (float)Target_velocity,
         CANOPEN_MIN_SPEED_RPM,
         CANOPEN_MAX_SPEED_RPM);
-    Target_speed = target_speed_rpm;
 
-    target_current_ma = TargetIq_mA;
-    target_current_ma = CANopen_ClampFloat(
-        target_current_ma,
-        CANOPEN_MIN_CURRENT_MA,
-        CANOPEN_MAX_CURRENT_MA);
-
-    /* FOC current-loop interface uses A; CANopen interface uses mA. */
-    target_current_a = target_current_ma / 1000.0f;
-    foc_IF_iq = target_current_a;
+    motor_state = 1U;
+    Target_speed = speed_setpoint;
+    foc_IF_iq = 0.0f;
 }

@@ -25,5 +25,13 @@ extern UNS32 SlaveMap10;		/* Mapped at index 0x2009, subindex 0x00*/
 extern UNS16 SlaveMap11;		/* Mapped at index 0x200A, subindex 0x00*/
 extern INTEGER16 SlaveMap12;		/* Mapped at index 0x200B, subindex 0x00*/
 extern INTEGER16 SlaveMap13;		/* Mapped at index 0x200C, subindex 0x00*/
+extern UNS16 Controlword;		/* Mapped at index 0x6040, subindex 0x00*/
+extern UNS16 Statusword;		/* Mapped at index 0x6041, subindex 0x00*/
+extern INTEGER8 Modes_of_operation;		/* Mapped at index 0x6060, subindex 0x00*/
+extern INTEGER8 Modes_of_operation_display;		/* Mapped at index 0x6061, subindex 0x00*/
+extern INTEGER32 Velocity_actual_value;		/* Mapped at index 0x606C, subindex 0x00*/
+extern INTEGER16 Current_actual_value;		/* Mapped at index 0x6078, subindex 0x00*/
+extern INTEGER32 Target_velocity;		/* Mapped at index 0x60FF, subindex 0x00*/
+extern UNS32 Supported_drive_modes;		/* Mapped at index 0x6502, subindex 0x00*/
 
 #endif // FOCSLAVE_H
