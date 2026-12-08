@@ -3,6 +3,7 @@
 #include "main.h"
 #include "Motor.h"
 #include "FOC_math.h"
+#include "FocEncoder.h"
 #include "bsp_adc1.h"
 #include "bsp_key.h"
 #include "bsp_spi1.h"
@@ -32,6 +33,25 @@ void UserFoc_Init(void)
     Encoder_CalibOffset();
     Encoder_CalibDirection();
     (void)Encoder_GetElecAngle();
+}
+
+/*
+ * The ADC interrupt starts the FOC pipeline in application space:
+ * sample/convert currents -> current loop -> trigger the next encoder read.
+ */
+void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
+{
+    if (!BSP_ADC1_ProcessInjected(hadc))
+    {
+        return;
+    }
+
+    if (!foc_calibrating)
+    {
+        ElectricityPID_Calculate();
+    }
+
+    MT6701_TriggerRead();
 }
 
 void UserFoc_Process(void)

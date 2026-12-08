@@ -31,18 +31,6 @@ extern "C" {
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "bsp_uart3.h"
-#include "bsp_tim1.h"
-#include "bsp_tim2.h"
-#include "bsp_key.h"
-#include "Motor.h"
-#include "PID.h"
-#include "bsp_adc1.h"
-#include "bsp_spi1.h"
-#include "bsp_tim3.h"
-#include "FOC_math.h"
-#include "PID.h"
-#include "FOC_math.h"
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/

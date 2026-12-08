@@ -39,6 +39,7 @@
     extern volatile int32_t log_index_i;
 
     void BSP_ADC1_Init(void);
+    uint8_t BSP_ADC1_ProcessInjected(ADC_HandleTypeDef *hadc);
 
     #ifdef __cplusplus
    }

@@ -42,9 +42,7 @@ typedef struct {
 #define MT6701_COUNTER_MAX      (1U << MT6701_RESOLUTION_BITS)
 #define MT6701_COUNTER_HALF     (MT6701_COUNTER_MAX >> 1U)
 #define MT6701_UPDATE_US        (50U)     /* ProcessDMA 由 20kHz 链路调用，每拍 50µs */
-
-
-#define SPEED_MEAS_WINDOW_MS    (1U)
+#define MT6701_TWO_PI           (6.28318531f)
 
 /*
  * MT6701 SSI 24位数据帧 (MSB先收到):
@@ -57,34 +55,17 @@ typedef struct {
 #define MT6701_CRC_MASK         0x0000003FU   /* raw[5:0]   CRC6 */
 #define MT6701_ANGLE_MASK       0x00FFFC00U   /* raw[23:10] 14位角度 */
 #define MT6701_ANGLE_SHIFT      10U
-#define FILTER_COEFF            0.15f /* 测速附加一阶低通：1.0f=关闭。10ms窗口已是平均值，
-                                           叠加LPF会引入额外相位滞后导致极限环，除非实测需要否则保持1.0 */
-#define SPEED_DIRECTION  (1.0f)   /* 默认方向，仅作 enc_direction 的初值，上电标定后自动覆盖 */
 
 /* DMA接收缓冲区 (供HAL_SPI_Receive_DMA使用) */
 extern uint8_t mt6701_rx_buf[3];
 
-/* 运行时方向系数（+1/-1），由 Encoder_CalibDirection 自动标定：
- * 含义 = "正 Vq 力矩方向（电角度增加方向）转起来时，机械角 θm 是增(+1)还是减(-1)"。
- * 电角度与测速共用同一个值，保证力矩极性与速度反馈极性天然一致 */
-extern float enc_direction;
-
-/* 公有函数声明 */
+/* MT6701 raw sensor interface. */
 void  MT6701_Init(void);
 void  MT6701_TriggerRead(void);         /* 拉低CS + 启动DMA读取，由ADC1注入完成回调调用 */
 void  MT6701_ProcessDMA(void);          /* DMA完成后处理数据，由SPI回调调用 */
 float MT6701_GetAngle(void);
-
-/* 零偏标定与电角度 */
-extern float elec_zero_offset;          /* 电角度零偏 (rad) */
-void  Encoder_CalibOffset(void);        /* 强拖到电角度0位并测零偏 */
-void  Encoder_CalibDirection(void);     /* 官方式方向标定：正扫/反扫电角度自动判方向 */
-float Encoder_GetElecAngle(void);       /* 机械角 -> 电角度 [0,2π] */
-
-/* 官方式测速原语（窗口累计，移植自 iRDT bsp_spi_mt6701.c） */
-void  Encoder_GetSpeedSum(int32_t *pulse, int32_t *period); /* 读窗口累计（不清零） */
-void  Encoder_ClearSpeedSum(void);                          /* 清零窗口（period置1防除零） */
-float motor_rad(void);                  /* 100Hz调用：官方式窗口测速，返回 RPM（+Vq 力矩方向为正） */
+void  MT6701_GetSpeedSum(int32_t *pulse, int32_t *period);
+void  MT6701_ClearSpeedSum(void);
 
     /* CS片选控制宏 (PD2) */
     #define MT6701_CS_LOW()   GPIOD->BSRR = ((uint32_t)GPIO_PIN_2 << 16U)

@@ -30,6 +30,9 @@
 /* USER CODE BEGIN Includes */
 #include "UserFoc.h"
 #include "canopen_app.h"
+#include "bsp_tim2.h"
+#include "bsp_tim3.h"
+#include <stdio.h>
 
 /* USER CODE END Includes */
 

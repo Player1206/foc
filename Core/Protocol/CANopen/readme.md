@@ -9,7 +9,7 @@
     Core/Protocol/CANopen/od/FocSlave.od
         -> 对象字典源文件
     Core/Protocol/CANopen/od/FocSlave.c/.h
-        -> 由 FocSlave.od 自动生成
+        -> 由 FocSlave.od 自动生成，编译为独立 canopen_od 库
     Core/Protocol/CANopen/od/FocSlave.c
         -> FocSlave_Data、对象索引、PDO 映射、回调
 

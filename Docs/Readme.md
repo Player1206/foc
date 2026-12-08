@@ -20,9 +20,135 @@
 
 ---
 
-# 当前重构方案：最小改动目录分层（立即执行）
+# 当前目录架构（已完成）
 
-## 1. 本次重构边界
+## 1. 目录结构
+
+CubeMX 生成内容保持在 `Core/Inc`、`Core/Src`、`Drivers` 和
+`cmake/stm32cubemx`。用户代码当前结构如下：
+
+```text
+Core/
+├── App/
+│   ├── Foc/
+│   │   ├── UserFoc.c/.h
+│   │   ├── FocEncoder.c/.h
+│   │   ├── FOC_math.c/.h
+│   │   ├── Motor.c/.h
+│   │   ├── PID.c/.h
+│   │   └── CMakeLists.txt
+│   └── Canopen/
+│       ├── canopen_app.c/.h
+│       ├── canopen_inputs.c/.h
+│       ├── canopen_outputs.c/.h
+│       ├── can_test.c/.h
+│       └── CMakeLists.txt
+├── BSP/
+│   ├── Can/
+│   ├── Adc/
+│   ├── Spi/
+│   ├── Uart/
+│   ├── Key/
+│   ├── Tim/
+│   └── CMakeLists.txt
+└── Protocol/
+    └── CANopen/
+        ├── canfestival/
+        ├── port/
+        ├── od/
+        │   ├── FocSlave.od
+        │   ├── FocSlave.c/.h
+        │   └── CMakeLists.txt
+        ├── scripts/
+        ├── readme.md
+        └── CMakeLists.txt
+```
+
+## 2. 各层职责
+
+`Core/App/Foc`：
+
+- 保持 FOC 控制算法和现有全局变量接口。
+- `UserFoc.c` 负责应用初始化、主循环处理和 ADC 中断中的控制链编排。
+- `FocEncoder.c` 负责编码器零偏、方向、电角度和 RPM 计算。
+- `FOC_math.c` 负责电流环和速度环。
+- `Motor.c` 负责 SVPWM 和 PWM 输出。
+
+`Core/BSP`：
+
+- 只访问 STM32 HAL、外设句柄和板级引脚。
+- ADC BSP 负责采样、零偏校准、电流换算和原始值日志。
+- SPI BSP 只负责 MT6701 原始帧、CRC、机械角和脉冲累计。
+- BSP 不再包含 `Motor.h`、`FOC_math.h`、`FocEncoder.h` 等 APP 头文件。
+
+`Core/App/Canopen`：
+
+- 负责对象字典变量与 FOC 变量之间的同步。
+- 保持当前 RPDO/TPDO、使能和速度控制行为。
+
+`Core/Protocol/CANopen`：
+
+- CanFestival、STM32 移植层和对象字典相互独立。
+- `canopen_od` 是独立静态库，负责生成后的 `FocSlave.c`。
+
+## 3. 当前依赖方向
+
+```text
+foc
+├── user_foc
+│   └── bsp
+├── canopen_app
+│   ├── user_foc
+│   ├── canopen_od
+│   └── canfestival_port
+├── bsp
+└── stm32cubemx
+
+canopen_od
+└── canfestival
+
+canfestival_port
+├── canfestival
+├── bsp
+└── stm32cubemx
+```
+
+APP 可以依赖 BSP，BSP 不反向依赖 APP。`main.h` 只保留 CubeMX/HAL
+公共定义，不再汇总包含用户模块头文件。
+
+## 4. 当前控制时序
+
+```text
+ADC1 JEOC 中断
+ -> UserFoc.c 中的 HAL_ADCEx_InjectedConvCpltCallback()
+ -> BSP_ADC1_ProcessInjected()
+ -> ElectricityPID_Calculate()
+ -> MT6701_TriggerRead()
+ -> SPI DMA 完成
+ -> HAL_SPI_RxCpltCallback()
+ -> MT6701_ProcessDMA()
+```
+
+这保持了重构前的时序：本周期触发编码器读取，下个 20 kHz 周期使用已经
+解析完成的角度。当前没有引入命令回调、事件总线或通信仲裁框架。
+
+## 5. 当前边界
+
+- CANopen RPDO/TPDO 和对象字典映射不变。
+- FOC 控制算法和全局变量接口不变。
+- 通信超时、CiA402、EtherCAT 和长期回调架构仍未接入。
+- 编译验证：`foc.elf` 链接成功，RAM 18936 B，FLASH 100216 B。
+
+上板后仍需复测编码器标定、RPDO `0x201`、TPDO `0x181` 和
+Heartbeat `0x701`。
+
+---
+
+# 历史迁移记录（已完成，仅用于追溯）
+
+以下内容记录上一轮目录迁移时的约束和执行顺序，不再作为待执行任务。
+
+## 1. 当时的重构边界
 
 本轮只做目录分类和构建路径整理：
 
@@ -62,7 +188,7 @@ CANopen_Outputs_Process()
 
 回调、状态机和通信仲裁留到后续架构阶段。
 
-## 2. 本次目标目录
+## 2. 当时的目录结构
 
 CubeMX 自动生成文件继续保留在：
 
@@ -375,7 +501,7 @@ target_include_directories(user_foc PUBLIC
 
 include 路径由 CMake 负责，源文件只改目录位置。
 
-## 7. 推荐迁移顺序
+## 7. 实际采用的迁移顺序
 
 每组移动后立即编译，禁止一次性全部移动后再排错。
 
@@ -432,7 +558,7 @@ include 路径由 CMake 负责，源文件只改目录位置。
 8. 原有 include 名称不需要大规模修改
 ```
 
-## 9. 本轮明确不做
+## 9. 本轮重构范围之外
 
 ```text
 不使用回调
@@ -449,7 +575,7 @@ include 路径由 CMake 负责，源文件只改目录位置。
 
 这些内容保留为目录重构完成后的后续任务。
 
-## 10. 新对话执行提示
+## 10. 当时的执行提示
 
 可直接使用以下任务描述：
 

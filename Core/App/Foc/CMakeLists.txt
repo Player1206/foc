@@ -1,5 +1,6 @@
 add_library(user_foc STATIC
     UserFoc.c
+    FocEncoder.c
     FOC_math.c
     Motor.c
     PID.c

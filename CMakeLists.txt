@@ -34,12 +34,6 @@ add_executable(${CMAKE_PROJECT_NAME})
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
 
-# main.h includes the user FOC headers, so keep their names resolvable for the
-# CubeMX target and every module that links it.
-target_include_directories(stm32cubemx INTERFACE
-    ${CMAKE_SOURCE_DIR}/Core/App/Foc
-)
-
 # Add application-level FOC sources
 add_subdirectory(Core/BSP)
 add_subdirectory(Core/App/Foc)

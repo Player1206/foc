@@ -1,5 +1,4 @@
 #include "bsp_adc1.h"
-#include "FOC_math.h"
 #include "stm32g4xx_hal_adc_ex.h"
 
 extern ADC_HandleTypeDef hadc1;
@@ -41,65 +40,51 @@ void BSP_ADC1_Init(void)
     HAL_ADCEx_InjectedStart_IT(&hadc1);
 }
 
-void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
+uint8_t BSP_ADC1_ProcessInjected(ADC_HandleTypeDef *hadc)
 {
-    if (hadc->Instance == ADC1)
+    if ((hadc == NULL) || (hadc->Instance != ADC1))
     {
-        raw_a = HAL_ADCEx_InjectedGetValue(&hadc1, ADC_INJECTED_RANK_1);
-        raw_b = HAL_ADCEx_InjectedGetValue(&hadc1, ADC_INJECTED_RANK_2);
-        raw_c = HAL_ADCEx_InjectedGetValue(&hadc1, ADC_INJECTED_RANK_3);
-        
-        if(calib_cnt < 1000)
-        {
-            calib_sum_a += raw_a;
-            calib_sum_b += raw_b;
-            calib_sum_c += raw_c;
-            calib_cnt++;
-
-            if(calib_cnt >= 1000)
-            {
-                offset_a = (float)calib_sum_a / calib_cnt;
-                offset_b = (float)calib_sum_b / calib_cnt;
-                offset_c = (float)calib_sum_c / calib_cnt;
-            }
-            return;
-        }
-
-        // 计算校准后的电流值
-        current_a = -(raw_c - offset_c) * ADC1_LSB;//(raw_a - offset_a) * ADC1_LSB;
-        current_b = -(raw_b - offset_b) * ADC1_LSB;
-        current_c = -(raw_a - offset_a) * ADC1_LSB;//raw_c - offset_c) * ADC1_LSB;
-
-        /*
-            共模误差扣除：KCL ia+ib+ic 恒为0，
-            三相之和的 1/3 就是三个通道共同漂移的量
-        */
-        {
-            float common = (current_a + current_b + current_c) * 0.33333333f;
-            current_a -= common;
-            current_b -= common;
-            current_c -= common;
-        }
-
-        /* 20kHz 电流环：Clarke -> Park -> 双PI -> 反Park -> SVPWM 输出
-         * 标定期间挂起（foc_calibrating=1），防止零矢量覆盖标定对齐矢量 */
-        if (!foc_calibrating)
-        {
-            ElectricityPID_Calculate();
-        }
-
-        if(log_index_i < LOG_len)
-        {
-            log_iu[log_index_i] = (int32_t)(current_a * 1000);
-            log_iv[log_index_i] = (int32_t)(current_b * 1000);
-            log_iw[log_index_i] = (int32_t)(current_c * 1000);
-            log_index_i++;
-        }
-
-        /* 触发 MT6701 编码器 SPI DMA 读取
-         * 流水线时序：本周期触发(约2.3~4.5us传完)，DMA回调里解析，
-         * 下个 20kHz 周期角度已就绪 */
-        MT6701_TriggerRead();
-
+        return 0U;
     }
+
+    raw_a = HAL_ADCEx_InjectedGetValue(&hadc1, ADC_INJECTED_RANK_1);
+    raw_b = HAL_ADCEx_InjectedGetValue(&hadc1, ADC_INJECTED_RANK_2);
+    raw_c = HAL_ADCEx_InjectedGetValue(&hadc1, ADC_INJECTED_RANK_3);
+
+    if (calib_cnt < 1000U)
+    {
+        calib_sum_a += raw_a;
+        calib_sum_b += raw_b;
+        calib_sum_c += raw_c;
+        calib_cnt++;
+
+        if (calib_cnt >= 1000U)
+        {
+            offset_a = (float)calib_sum_a / calib_cnt;
+            offset_b = (float)calib_sum_b / calib_cnt;
+            offset_c = (float)calib_sum_c / calib_cnt;
+        }
+        return 0U;
+    }
+
+    current_a = -(raw_c - offset_c) * ADC1_LSB;
+    current_b = -(raw_b - offset_b) * ADC1_LSB;
+    current_c = -(raw_a - offset_a) * ADC1_LSB;
+
+    {
+        float common = (current_a + current_b + current_c) * 0.33333333f;
+        current_a -= common;
+        current_b -= common;
+        current_c -= common;
+    }
+
+    if (log_index_i < LOG_len)
+    {
+        log_iu[log_index_i] = (int32_t)(current_a * 1000.0f);
+        log_iv[log_index_i] = (int32_t)(current_b * 1000.0f);
+        log_iw[log_index_i] = (int32_t)(current_c * 1000.0f);
+        log_index_i++;
+    }
+
+    return 1U;
 }

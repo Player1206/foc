@@ -2,7 +2,7 @@
 #include "Motor.h"
 #include "PID.h"
 #include "bsp_adc1.h"
-#include "bsp_spi1.h"
+#include "FocEncoder.h"
 #include <math.h>
 #include <stdint.h>
 
