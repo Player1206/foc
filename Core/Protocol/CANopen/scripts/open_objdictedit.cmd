@@ -1,9 +1,9 @@
 @echo off
 setlocal
 
-for %%I in ("%~dp0..\..\..") do set "PROJECT_ROOT=%%~fI"
+for %%I in ("%~dp0..\..\..\..") do set "PROJECT_ROOT=%%~fI"
 set "TOOL_DIR=%PROJECT_ROOT%\Tools\canfestival_objdictgen"
-set "OD_FILE=%PROJECT_ROOT%\Core\CANopen\od\FocSlave.od"
+set "OD_FILE=%PROJECT_ROOT%\Core\Protocol\CANopen\od\FocSlave.od"
 
 if not exist "%TOOL_DIR%\objdictedit.py" (
     echo [ERROR] ObjDictEdit tool not found:

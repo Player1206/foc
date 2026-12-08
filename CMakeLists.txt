@@ -34,11 +34,21 @@ add_executable(${CMAKE_PROJECT_NAME})
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
 
-# Add application-level FOC sources
-add_subdirectory(Core/user_foc)
+# main.h includes the user FOC headers, so keep their names resolvable for the
+# CubeMX target and every module that links it.
+target_include_directories(stm32cubemx INTERFACE
+    ${CMAKE_SOURCE_DIR}/Core/App/Foc
+)
 
-# Add CANopen module (protocol stack + bsp)
-add_subdirectory(Core/CANopen)
+# Add application-level FOC sources
+add_subdirectory(Core/BSP)
+add_subdirectory(Core/App/Foc)
+
+# Add CANopen protocol stack and platform port
+add_subdirectory(Core/Protocol/CANopen)
+
+# Add CANopen application integration
+add_subdirectory(Core/App/Canopen)
 
 
 # Link directories setup
@@ -49,16 +59,6 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
-    ${CMAKE_SOURCE_DIR}/Core/Src/bsp_tim1.c
-    ${CMAKE_SOURCE_DIR}/Core/Src/bsp_uart3.c
-    ${CMAKE_SOURCE_DIR}/Core/Src/Motor.c
-    ${CMAKE_SOURCE_DIR}/Core/Src/bsp_tim2.c
-    ${CMAKE_SOURCE_DIR}/Core/Src/bsp_key.c
-    ${CMAKE_SOURCE_DIR}/Core/Src/PID.c
-    ${CMAKE_SOURCE_DIR}/Core/Src/bsp_adc1.c
-    ${CMAKE_SOURCE_DIR}/Core/Src/bsp_spi1.c
-    ${CMAKE_SOURCE_DIR}/Core/Src/bsp_tim3.c
-    Core/Src/FOC_math.c
 )
 
 # Add include paths
@@ -75,6 +75,7 @@ target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
 target_link_libraries(${CMAKE_PROJECT_NAME}
     user_foc
     canopen_app
+    bsp
     stm32cubemx
 
     # Add user defined libraries

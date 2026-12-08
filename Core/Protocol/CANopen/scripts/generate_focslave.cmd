@@ -1,11 +1,11 @@
 @echo off
 setlocal
 
-for %%I in ("%~dp0..\..\..") do set "PROJECT_ROOT=%%~fI"
+for %%I in ("%~dp0..\..\..\..") do set "PROJECT_ROOT=%%~fI"
 set "TOOL_DIR=%PROJECT_ROOT%\Tools\canfestival_objdictgen"
-set "OD_FILE=%PROJECT_ROOT%\Core\CANopen\od\FocSlave.od"
-set "C_FILE=%PROJECT_ROOT%\Core\CANopen\od\FocSlave.c"
-set "H_FILE=%PROJECT_ROOT%\Core\CANopen\od\FocSlave.h"
+set "OD_FILE=%PROJECT_ROOT%\Core\Protocol\CANopen\od\FocSlave.od"
+set "C_FILE=%PROJECT_ROOT%\Core\Protocol\CANopen\od\FocSlave.c"
+set "H_FILE=%PROJECT_ROOT%\Core\Protocol\CANopen\od\FocSlave.h"
 
 if not exist "%TOOL_DIR%\objdictgen.py" (
     echo [ERROR] ObjDictGen tool not found:

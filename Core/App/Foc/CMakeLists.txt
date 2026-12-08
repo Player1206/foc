@@ -1,5 +1,8 @@
 add_library(user_foc STATIC
     UserFoc.c
+    FOC_math.c
+    Motor.c
+    PID.c
 )
 
 target_include_directories(user_foc PUBLIC
@@ -8,5 +11,6 @@ target_include_directories(user_foc PUBLIC
 )
 
 target_link_libraries(user_foc PUBLIC
+    bsp
     stm32cubemx
 )

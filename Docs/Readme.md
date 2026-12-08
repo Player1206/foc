@@ -20,10 +20,456 @@
 
 ---
 
-# FOC、CANopen 与 EtherCAT 整体架构规划
+# 当前重构方案：最小改动目录分层（立即执行）
+
+## 1. 本次重构边界
+
+本轮只做目录分类和构建路径整理：
+
+- 不使用回调框架；
+- 不引入 `MotorCommand_t`、`MotorFeedback_t`；
+- 不做事件总线；
+- 不做命令仲裁；
+- 不改变 FOC 控制算法；
+- 不改变 CANopen RPDO/TPDO 行为；
+- 不改变全局变量和控制函数接口；
+- 尽量不修改源文件内的 `#include`；
+- 通过 CMake 增加 include 路径，保持原文件名引用可用；
+- 每移动一组文件后立即编译，保证工程始终可回退。
+
+当前继续保持直接调用：
+
+```text
+main.c
+ -> CANopen_App_Process()
+     -> CANopen_Inputs_Process()
+     -> CANopen_Outputs_Process()
+ -> UserFoc_Process()
+```
+
+数据仍然直接通过全局变量交互：
+
+```text
+CANopen_Inputs_Process()
+ -> Target_speed
+ -> motor_state
+ -> foc_IF_iq
+
+CANopen_Outputs_Process()
+ <- Actual_speed
+ <- foc_iq_meas
+```
+
+回调、状态机和通信仲裁留到后续架构阶段。
+
+## 2. 本次目标目录
+
+CubeMX 自动生成文件继续保留在：
+
+```text
+Core/Inc
+Core/Src
+Drivers
+cmake/stm32cubemx
+```
+
+用户代码目标结构：
+
+```text
+Core/
+├── App/
+│   ├── Foc/
+│   │   ├── UserFoc.c
+│   │   ├── UserFoc.h
+│   │   ├── FOC_math.c
+│   │   ├── FOC_math.h
+│   │   ├── Motor.c
+│   │   ├── Motor.h
+│   │   ├── PID.c
+│   │   ├── PID.h
+│   │   └── CMakeLists.txt
+│   └── Canopen/
+│       ├── canopen_app.c
+│       ├── canopen_app.h
+│       ├── canopen_inputs.c
+│       ├── canopen_inputs.h
+│       ├── canopen_outputs.c
+│       ├── canopen_outputs.h
+│       ├── can_test.c
+│       ├── can_test.h
+│       └── CMakeLists.txt
+├── BSP/
+│   ├── Can/
+│   │   ├── bsp_can.c
+│   │   └── bsp_can.h
+│   ├── Adc/
+│   │   ├── bsp_adc1.c
+│   │   └── bsp_adc1.h
+│   ├── Spi/
+│   │   ├── bsp_spi1.c
+│   │   └── bsp_spi1.h
+│   ├── Uart/
+│   │   ├── bsp_uart3.c
+│   │   └── bsp_uart3.h
+│   ├── Key/
+│   │   ├── bsp_key.c
+│   │   └── bsp_key.h
+│   ├── Tim/
+│   │   ├── bsp_tim1.c
+│   │   ├── bsp_tim1.h
+│   │   ├── bsp_tim2.c
+│   │   ├── bsp_tim2.h
+│   │   ├── bsp_tim3.c
+│   │   ├── bsp_tim3.h
+│   └── CMakeLists.txt
+└── Protocol/
+    └── CANopen/
+        ├── canfestival/
+        ├── port/
+        ├── od/
+        ├── scripts/
+        ├── readme.md
+        └── CMakeLists.txt
+```
+
+## 3. 文件迁移映射
+
+### APP/FOC
+
+```text
+Core/user_foc/UserFoc.c       -> Core/App/Foc/UserFoc.c
+Core/user_foc/UserFoc.h       -> Core/App/Foc/UserFoc.h
+Core/Src/FOC_math.c           -> Core/App/Foc/FOC_math.c
+Core/Inc/FOC_math.h           -> Core/App/Foc/FOC_math.h
+Core/Src/Motor.c              -> Core/App/Foc/Motor.c
+Core/Inc/Motor.h              -> Core/App/Foc/Motor.h
+Core/Src/PID.c                -> Core/App/Foc/PID.c
+Core/Inc/PID.h                -> Core/App/Foc/PID.h
+```
+
+### APP/CANopen
+
+```text
+Core/CANopen/canopen_app.c       -> Core/App/Canopen/canopen_app.c
+Core/CANopen/canopen_app.h       -> Core/App/Canopen/canopen_app.h
+Core/CANopen/canopen_inputs.c    -> Core/App/Canopen/canopen_inputs.c
+Core/CANopen/canopen_inputs.h    -> Core/App/Canopen/canopen_inputs.h
+Core/CANopen/canopen_outputs.c   -> Core/App/Canopen/canopen_outputs.c
+Core/CANopen/canopen_outputs.h   -> Core/App/Canopen/canopen_outputs.h
+Core/CANopen/can_test.c          -> Core/App/Canopen/can_test.c
+Core/CANopen/can_test.h          -> Core/App/Canopen/can_test.h
+```
+
+### BSP
+
+```text
+Core/CANopen/bsp_can.c        -> Core/BSP/Can/bsp_can.c
+Core/CANopen/bsp_can.h        -> Core/BSP/Can/bsp_can.h
+Core/Src/bsp_adc1.c           -> Core/BSP/Adc/bsp_adc1.c
+Core/Inc/bsp_adc1.h           -> Core/BSP/Adc/bsp_adc1.h
+Core/Src/bsp_spi1.c           -> Core/BSP/Spi/bsp_spi1.c
+Core/Inc/bsp_spi1.h           -> Core/BSP/Spi/bsp_spi1.h
+Core/Src/bsp_uart3.c          -> Core/BSP/Uart/bsp_uart3.c
+Core/Inc/bsp_uart3.h          -> Core/BSP/Uart/bsp_uart3.h
+Core/Src/bsp_key.c            -> Core/BSP/Key/bsp_key.c
+Core/Inc/bsp_key.h            -> Core/BSP/Key/bsp_key.h
+Core/Src/bsp_tim1.c           -> Core/BSP/Tim/bsp_tim1.c
+Core/Inc/bsp_tim1.h           -> Core/BSP/Tim/bsp_tim1.h
+Core/Src/bsp_tim2.c           -> Core/BSP/Tim/bsp_tim2.c
+Core/Inc/bsp_tim2.h           -> Core/BSP/Tim/bsp_tim2.h
+Core/Src/bsp_tim3.c           -> Core/BSP/Tim/bsp_tim3.c
+Core/Inc/bsp_tim3.h           -> Core/BSP/Tim/bsp_tim3.h
+```
+
+### Protocol/CANopen
+
+```text
+Core/CANopen/canfestival/     -> Core/Protocol/CANopen/canfestival/
+Core/CANopen/port/            -> Core/Protocol/CANopen/port/
+Core/CANopen/od/              -> Core/Protocol/CANopen/od/
+Core/CANopen/scripts/         -> Core/Protocol/CANopen/scripts/
+Core/CANopen/readme.md        -> Core/Protocol/CANopen/readme.md
+```
+
+## 4. 不移动的文件
+
+以下文件由 CubeMX 生成，本轮保持原位：
+
+```text
+Core/Src/main.c
+Core/Src/adc.c
+Core/Src/dma.c
+Core/Src/fdcan.c
+Core/Src/gpio.c
+Core/Src/spi.c
+Core/Src/tim.c
+Core/Src/usart.c
+Core/Src/stm32g4xx_it.c
+Core/Src/stm32g4xx_hal_msp.c
+Core/Src/system_stm32g4xx.c
+Core/Inc/main.h
+Core/Inc/adc.h
+Core/Inc/dma.h
+Core/Inc/fdcan.h
+Core/Inc/gpio.h
+Core/Inc/spi.h
+Core/Inc/tim.h
+Core/Inc/usart.h
+```
+
+不在 CubeMX 中重新生成的用户代码才进行移动。
+
+## 5. CMake 策略
+
+目标依赖保持简单：
+
+```text
+foc
+├── user_foc
+├── canopen_app
+│   └── canfestival_port
+├── bsp
+└── stm32cubemx
+```
+
+### `Core/App/Foc/CMakeLists.txt`
+
+```cmake
+add_library(user_foc STATIC
+    UserFoc.c
+    FOC_math.c
+    Motor.c
+    PID.c
+)
+
+target_include_directories(user_foc PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_SOURCE_DIR}/Core/Inc
+)
+
+target_link_libraries(user_foc PUBLIC
+    bsp
+    stm32cubemx
+)
+```
+
+### `Core/App/Canopen/CMakeLists.txt`
+
+```cmake
+add_library(canopen_app STATIC
+    canopen_app.c
+    canopen_inputs.c
+    canopen_outputs.c
+    can_test.c
+    ${CMAKE_SOURCE_DIR}/Core/Protocol/CANopen/od/FocSlave.c
+)
+
+target_include_directories(canopen_app PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_SOURCE_DIR}/Core/App/Foc
+    ${CMAKE_SOURCE_DIR}/Core/Protocol/CANopen/od
+    ${CMAKE_SOURCE_DIR}/Core/Inc
+)
+
+target_link_libraries(canopen_app PUBLIC
+    canfestival_port
+    user_foc
+)
+```
+
+### `Core/BSP/CMakeLists.txt`
+
+```cmake
+add_library(bsp STATIC
+    Can/bsp_can.c
+    Adc/bsp_adc1.c
+    Spi/bsp_spi1.c
+    Uart/bsp_uart3.c
+    Key/bsp_key.c
+    Tim/bsp_tim1.c
+    Tim/bsp_tim2.c
+    Tim/bsp_tim3.c
+)
+
+target_include_directories(bsp PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/Can
+    ${CMAKE_CURRENT_SOURCE_DIR}/Adc
+    ${CMAKE_CURRENT_SOURCE_DIR}/Spi
+    ${CMAKE_CURRENT_SOURCE_DIR}/Uart
+    ${CMAKE_CURRENT_SOURCE_DIR}/Key
+    ${CMAKE_CURRENT_SOURCE_DIR}/Tim
+    ${CMAKE_SOURCE_DIR}/Core/Inc
+)
+
+target_link_libraries(bsp PUBLIC
+    stm32cubemx
+)
+```
+
+### `Core/Protocol/CANopen/CMakeLists.txt`
+
+继续管理：
+
+```text
+canfestival
+port
+od/FocSlave.c
+```
+
+`canfestival_port` 链接：
+
+```cmake
+target_link_libraries(canfestival_port PUBLIC
+    canfestival
+    bsp
+    stm32cubemx
+)
+```
+
+### 根 CMake
+
+增加：
+
+```cmake
+add_subdirectory(Core/BSP)
+add_subdirectory(Core/App/Foc)
+add_subdirectory(Core/Protocol/CANopen)
+add_subdirectory(Core/App/Canopen)
+```
+
+最终只链接：
+
+```cmake
+target_link_libraries(${CMAKE_PROJECT_NAME}
+    user_foc
+    canopen_app
+    bsp
+    stm32cubemx
+)
+```
+
+## 6. 为了保证源文件基本不动
+
+各静态库应 PUBLIC 暴露自己的目录，例如：
+
+```cmake
+target_include_directories(user_foc PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+```
+
+这样以下原有写法仍然有效：
+
+```c
+#include "Motor.h"
+#include "FOC_math.h"
+#include "bsp_can.h"
+#include "FocSlave.h"
+```
+
+不需要把源文件全部改成相对路径：
+
+```c
+#include "../../BSP/Can/bsp_can.h"
+```
+
+include 路径由 CMake 负责，源文件只改目录位置。
+
+## 7. 推荐迁移顺序
+
+每组移动后立即编译，禁止一次性全部移动后再排错。
+
+### 第一步：保存基线
+
+- 当前 CANopen 控制、反馈、Heartbeat 已可运行；
+- 提交当前可用版本；
+- 记录当前编译 RAM/FLASH 大小。
+
+### 第二步：移动 APP/FOC
+
+- 移动 `UserFoc`、`FOC_math`、`Motor`、`PID`；
+- 更新 `user_foc` CMake；
+- 保持原 include 名称；
+- 编译验证。
+
+### 第三步：移动 BSP
+
+- 移动 ADC、SPI、UART、KEY、TIM、CAN；
+- 创建 `bsp` 静态库；
+- 编译验证。
+
+### 第四步：移动 CANopen 应用代码
+
+- 移动 `canopen_app`、`canopen_inputs`、`canopen_outputs`、`can_test`；
+- 更新 `canopen_app` CMake；
+- 编译验证。
+
+### 第五步：移动协议和 OD
+
+- 移动 `canfestival`、`port`、`od`、`scripts`；
+- 保留 OD 生成脚本；
+- 更新生成脚本中的相对路径；
+- 重新生成 `FocSlave.c/.h`；
+- 编译验证。
+
+### 第六步：清理旧目录
+
+- 确认 `Core/CANopen` 和 `Core/user_foc` 为空；
+- 删除空目录；
+- 更新 README 路径；
+- 最后提交。
+
+## 8. 每一步验收条件
+
+```text
+1. CMake 配置成功
+2. foc.elf 链接成功
+3. RAM/FLASH 大小没有异常变化
+4. NMT Operational 正常
+5. RPDO 0x201 能控制使能和速度
+6. TPDO 0x181 能反馈速度/电流
+7. Heartbeat 0x701 正常
+8. 原有 include 名称不需要大规模修改
+```
+
+## 9. 本轮明确不做
+
+```text
+不使用回调
+不引入事件总线
+不引入 MotorCommand_t
+不引入 MotorFeedback_t
+不重构电机状态机
+不修改 CANopen 控制逻辑
+不修改 FOC 控制算法
+不处理通信超时
+不接入 CiA402
+不接入 EtherCAT
+```
+
+这些内容保留为目录重构完成后的后续任务。
+
+## 10. 新对话执行提示
+
+可直接使用以下任务描述：
+
+> 按 `Docs/Readme.md` 中“当前重构方案：最小改动目录分层”执行。
+>
+> 不使用回调框架，不改变控制逻辑和全局变量接口。
+>
+> 只移动用户代码到 App、BSP、Protocol 目录，并通过 CMake include 路径保持
+> 原文件名 include 不变。
+>
+> 每组文件移动后立即编译验证；最后重新生成 OD、更新脚本路径并提交。
+
+---
+
+# 长期目标架构（回调方案，暂缓）
+
+以下内容仅作为后续长期优化方向，本轮不执行。
 
 详细的 CanFestival、OD 和 PDO 操作说明见
-[Core/CANopen/readme.md](../Core/CANopen/readme.md)。
+[Core/Protocol/CANopen/readme.md](<../Core/Protocol/CANopen/readme.md>)。
 
 ## 1. 架构目标
 
