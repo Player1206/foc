@@ -17,6 +17,8 @@ add_subdirectory(port)
 
 add_library(canopen_app STATIC
     canopen_app.c
+    canopen_inputs.c
+    canopen_outputs.c
     od/FocSlave.c
 )
 

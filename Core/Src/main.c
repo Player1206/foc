@@ -118,6 +118,7 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
     CANopen_App_Process();
+    UserFoc_Process();
   }
 
 

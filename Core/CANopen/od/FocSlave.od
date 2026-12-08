@@ -1,10 +1,10 @@
 <?xml version="1.0"?>
 <!DOCTYPE PyObject SYSTEM "PyObjects.dtd">
-<PyObject module="node" class="Node" id="173730860">
-<attr name="Profile" type="dict" id="173740892" >
+<PyObject module="node" class="Node" id="90396040">
+<attr name="Profile" type="dict" id="95545272" >
 </attr>
 <attr name="Name" type="string">FocSlave</attr>
-<attr name="Dictionary" type="dict" id="172080772" >
+<attr name="Dictionary" type="dict" id="95545544" >
   <entry>
     <key type="numeric" value="4096" />
     <val type="numeric" value="301" />
@@ -58,18 +58,8 @@
     <val type="numeric" value="1234" />
   </entry>
   <entry>
-    <key type="numeric" value="6146" />
-    <val type="list" id="171817420" >
-      <item type="string" value="{True:&quot;$NODEID+0x%X80&quot;%(base+1),False:0}[base&lt;4]" />
-      <item type="numeric" value="255" />
-      <item type="numeric" value="5000" />
-      <item type="numeric" value="0" />
-      <item type="numeric" value="1000" />
-    </val>
-  </entry>
-  <entry>
     <key type="numeric" value="4112" />
-    <val type="list" id="171817260" >
+    <val type="list" id="95211016" >
       <item type="numeric" value="0" />
       <item type="numeric" value="0" />
       <item type="numeric" value="0" />
@@ -78,7 +68,7 @@
   </entry>
   <entry>
     <key type="numeric" value="4113" />
-    <val type="list" id="171776140" >
+    <val type="list" id="95211400" >
       <item type="numeric" value="0" />
       <item type="numeric" value="0" />
       <item type="numeric" value="0" />
@@ -86,16 +76,13 @@
     </val>
   </entry>
   <entry>
-    <key type="numeric" value="6658" />
-    <val type="list" id="171817132" >
-      <item type="numeric" value="537591824" />
-    </val>
-  </entry>
-  <entry>
-    <key type="numeric" value="6147" />
-    <val type="list" id="173731116" >
-      <item type="string" value="{True:&quot;$NODEID+0x%X80&quot;%(base+1),False:0}[base&lt;4]" />
-      <item type="numeric" value="252" />
+    <key type="numeric" value="4099" />
+    <val type="list" id="95265224" >
+      <item type="numeric" value="0" />
+      <item type="numeric" value="0" />
+      <item type="numeric" value="0" />
+      <item type="numeric" value="0" />
+      <item type="numeric" value="0" />
       <item type="numeric" value="0" />
       <item type="numeric" value="0" />
       <item type="numeric" value="0" />
@@ -107,32 +94,22 @@
   </entry>
   <entry>
     <key type="numeric" value="4608" />
-    <val type="list" id="173731372" >
+    <val type="list" id="95265288" >
       <item type="string" value="&quot;$NODEID+0x600&quot;" />
       <item type="string" value="&quot;$NODEID+0x580&quot;" />
     </val>
   </entry>
   <entry>
     <key type="numeric" value="4119" />
-    <val type="numeric" value="0" />
+    <val type="numeric" value="1000" />
   </entry>
   <entry>
     <key type="numeric" value="4120" />
-    <val type="list" id="173731244" >
+    <val type="list" id="95265352" >
       <item type="numeric" value="305419896" />
       <item type="numeric" value="2417112150L" />
       <item type="numeric" value="2022707764" />
       <item type="numeric" value="1450741778" />
-    </val>
-  </entry>
-  <entry>
-    <key type="numeric" value="6148" />
-    <val type="list" id="173731308" >
-      <item type="numeric" value="1025" />
-      <item type="numeric" value="253" />
-      <item type="numeric" value="0" />
-      <item type="numeric" value="0" />
-      <item type="numeric" value="0" />
     </val>
   </entry>
   <entry>
@@ -144,13 +121,26 @@
     <val type="numeric" value="0" />
   </entry>
   <entry>
+    <key type="numeric" value="5120" />
+    <val type="list" id="95265416" >
+      <item type="string" value="{True:&quot;$NODEID+0x%X00&quot;%(base+2),False:0x80000000}[base&lt;4]" />
+      <item type="numeric" value="255" />
+      <item type="numeric" value="0" />
+      <item type="numeric" value="0" />
+      <item type="numeric" value="0" />
+      <item type="numeric" value="0" />
+    </val>
+  </entry>
+  <entry>
     <key type="numeric" value="8199" />
     <val type="numeric" value="0" />
   </entry>
   <entry>
-    <key type="numeric" value="6659" />
-    <val type="list" id="173731628" >
-      <item type="numeric" value="537657360" />
+    <key type="numeric" value="5632" />
+    <val type="list" id="95265480" >
+      <item type="numeric" value="536870944" />
+      <item type="numeric" value="537002000" />
+      <item type="numeric" value="537133064" />
     </val>
   </entry>
   <entry>
@@ -159,52 +149,26 @@
   </entry>
   <entry>
     <key type="numeric" value="6144" />
-    <val type="list" id="173731788" >
+    <val type="list" id="95265544" >
       <item type="string" value="{True:&quot;$NODEID+0x%X80&quot;%(base+1),False:0}[base&lt;4]" />
+      <item type="numeric" value="255" />
       <item type="numeric" value="0" />
       <item type="numeric" value="0" />
       <item type="numeric" value="0" />
-      <item type="numeric" value="0" />
-    </val>
-  </entry>
-  <entry>
-    <key type="numeric" value="6660" />
-    <val type="list" id="173731020" >
-      <item type="numeric" value="537657360" />
     </val>
   </entry>
   <entry>
     <key type="numeric" value="6656" />
-    <val type="list" id="173744204" >
-      <item type="numeric" value="536870913" />
-      <item type="numeric" value="536936449" />
-      <item type="numeric" value="537001985" />
-      <item type="numeric" value="537067521" />
-      <item type="numeric" value="537133057" />
-      <item type="numeric" value="537198593" />
-      <item type="numeric" value="537264129" />
-      <item type="numeric" value="537329665" />
-      <item type="numeric" value="537395208" />
-      <item type="numeric" value="537460768" />
-    </val>
-  </entry>
-  <entry>
-    <key type="numeric" value="4099" />
-    <val type="list" id="173744268" >
-      <item type="numeric" value="0" />
-      <item type="numeric" value="0" />
-      <item type="numeric" value="0" />
-      <item type="numeric" value="0" />
-      <item type="numeric" value="0" />
-      <item type="numeric" value="0" />
-      <item type="numeric" value="0" />
-      <item type="numeric" value="0" />
+    <val type="list" id="95265608" >
+      <item type="numeric" value="536936480" />
+      <item type="numeric" value="537067536" />
     </val>
   </entry>
   <entry>
     <key type="numeric" value="6145" />
-    <val type="list" id="173744236" >
-      <item type="string" value="{True:&quot;$NODEID+0x%X80&quot;%(base+1),False:0}[base&lt;4]" />
+    <val type="list" id="95265672" >
+      <item type="string" value="{True:&quot;$NODEID+0x%X80&quot;%(base+1),False:0x80000000}[base&lt;4]" />
+      <item type="numeric" value="255" />
       <item type="numeric" value="0" />
       <item type="numeric" value="0" />
       <item type="numeric" value="0" />
@@ -213,17 +177,23 @@
   </entry>
   <entry>
     <key type="numeric" value="6657" />
-    <val type="list" id="173744332" >
-      <item type="numeric" value="537526288" />
+    <val type="list" id="95265736" >
+      <item type="numeric" value="536870944" />
+      <item type="numeric" value="537002000" />
+      <item type="numeric" value="537133064" />
     </val>
   </entry>
 </attr>
-<attr name="SpecificMenu" type="list" id="171777260" >
+<attr name="SpecificMenu" type="list" id="95265800" >
 </attr>
-<attr name="ParamsDictionary" type="dict" id="173741436" >
+<attr name="ParamsDictionary" type="dict" id="95545816" >
   <entry>
     <key type="numeric" value="8192" />
-    <val type="dict" id="173742116" >
+    <val type="dict" id="95546088" >
+      <entry>
+        <key type="string" value="comment" />
+        <val type="string">目标速度，单位mRPM</val>
+      </entry>
       <entry>
         <key type="string" value="callback" />
         <val type="False" value="" />
@@ -232,10 +202,28 @@
   </entry>
   <entry>
     <key type="numeric" value="6144" />
-    <val type="dict" id="173741164" >
+    <val type="dict" id="95546360" >
+      <entry>
+        <key type="numeric" value="0" />
+        <val type="dict" id="95546632" >
+          <entry>
+            <key type="string" value="comment" />
+            <val type="string">子索引数量</val>
+          </entry>
+        </val>
+      </entry>
+      <entry>
+        <key type="numeric" value="1" />
+        <val type="dict" id="95546904" >
+          <entry>
+            <key type="string" value="comment" />
+            <val type="string">COB_ID</val>
+          </entry>
+        </val>
+      </entry>
       <entry>
         <key type="numeric" value="2" />
-        <val type="dict" id="172080092" >
+        <val type="dict" id="95551560" >
           <entry>
             <key type="string" value="save" />
             <val type="True" value="" />
@@ -244,7 +232,7 @@
       </entry>
       <entry>
         <key type="numeric" value="3" />
-        <val type="dict" id="173742524" >
+        <val type="dict" id="95551832" >
           <entry>
             <key type="string" value="save" />
             <val type="True" value="" />
@@ -255,10 +243,10 @@
   </entry>
   <entry>
     <key type="numeric" value="6146" />
-    <val type="dict" id="173741708" >
+    <val type="dict" id="95552104" >
       <entry>
         <key type="numeric" value="2" />
-        <val type="dict" id="173742796" >
+        <val type="dict" id="95552376" >
           <entry>
             <key type="string" value="comment" />
             <val type="string">EVENT</val>
@@ -267,7 +255,7 @@
       </entry>
       <entry>
         <key type="numeric" value="3" />
-        <val type="dict" id="173741572" >
+        <val type="dict" id="95552648" >
           <entry>
             <key type="string" value="comment" />
             <val type="string">5000*100 µC = 500 ms</val>
@@ -276,7 +264,7 @@
       </entry>
       <entry>
         <key type="numeric" value="4" />
-        <val type="dict" id="173743068" >
+        <val type="dict" id="95552920" >
           <entry>
             <key type="string" value="comment" />
             <val type="string" value="" />
@@ -285,7 +273,7 @@
       </entry>
       <entry>
         <key type="numeric" value="5" />
-        <val type="dict" id="173743204" >
+        <val type="dict" id="95553192" >
           <entry>
             <key type="string" value="comment" />
             <val type="string">1000 ms</val>
@@ -296,10 +284,10 @@
   </entry>
   <entry>
     <key type="numeric" value="6147" />
-    <val type="dict" id="173741980" >
+    <val type="dict" id="95553464" >
       <entry>
         <key type="numeric" value="2" />
-        <val type="dict" id="173742252" >
+        <val type="dict" id="95553736" >
           <entry>
             <key type="string" value="comment" />
             <val type="string">RTR_SYNC</val>
@@ -310,10 +298,10 @@
   </entry>
   <entry>
     <key type="numeric" value="6148" />
-    <val type="dict" id="173742932" >
+    <val type="dict" id="95554008" >
       <entry>
         <key type="numeric" value="2" />
-        <val type="dict" id="173743748" >
+        <val type="dict" id="95554280" >
           <entry>
             <key type="string" value="comment" />
             <val type="string">RTR</val>
@@ -324,7 +312,7 @@
   </entry>
   <entry>
     <key type="numeric" value="4112" />
-    <val type="dict" id="173743612" >
+    <val type="dict" id="95554552" >
       <entry>
         <key type="string" value="callback" />
         <val type="True" value="" />
@@ -333,7 +321,7 @@
   </entry>
   <entry>
     <key type="numeric" value="4113" />
-    <val type="dict" id="173743476" >
+    <val type="dict" id="95554824" >
       <entry>
         <key type="string" value="callback" />
         <val type="True" value="" />
@@ -342,7 +330,7 @@
   </entry>
   <entry>
     <key type="numeric" value="4099" />
-    <val type="dict" id="173743884" >
+    <val type="dict" id="95555096" >
       <entry>
         <key type="string" value="callback" />
         <val type="True" value="" />
@@ -351,7 +339,7 @@
   </entry>
   <entry>
     <key type="numeric" value="4119" />
-    <val type="dict" id="173742660" >
+    <val type="dict" id="95555656" >
       <entry>
         <key type="string" value="callback" />
         <val type="True" value="" />
@@ -359,18 +347,18 @@
     </val>
   </entry>
 </attr>
-<attr name="UserMapping" type="dict" id="173748404" >
+<attr name="UserMapping" type="dict" id="95555928" >
   <entry>
     <key type="numeric" value="8192" />
-    <val type="dict" id="173748812" >
+    <val type="dict" id="95556200" >
       <entry>
         <key type="string" value="need" />
         <val type="False" value="" />
       </entry>
       <entry>
         <key type="string" value="values" />
-        <val type="list" id="173731468" >
-          <item type="dict" id="173748948" >
+        <val type="list" id="95265928" >
+          <item type="dict" id="95556472" >
             <entry>
               <key type="string" value="access" />
               <val type="string" value="rw" />
@@ -381,18 +369,18 @@
             </entry>
             <entry>
               <key type="string" value="type" />
-              <val type="numeric" value="1" />
+              <val type="numeric" value="8" />
             </entry>
             <entry>
               <key type="string" value="name" />
-              <val type="string" value="SlaveMap1" />
+              <val type="string">TargetSpeed_RPM</val>
             </entry>
           </item>
         </val>
       </entry>
       <entry>
         <key type="string" value="name" />
-        <val type="string" value="SlaveMap1" />
+        <val type="string">TargetSpeed_RPM</val>
       </entry>
       <entry>
         <key type="string" value="struct" />
@@ -402,18 +390,18 @@
   </entry>
   <entry>
     <key type="numeric" value="8193" />
-    <val type="dict" id="173749084" >
+    <val type="dict" id="95556744" >
       <entry>
         <key type="string" value="need" />
         <val type="False" value="" />
       </entry>
       <entry>
         <key type="string" value="values" />
-        <val type="list" id="173744364" >
-          <item type="dict" id="173748268" >
+        <val type="list" id="95265992" >
+          <item type="dict" id="95557016" >
             <entry>
               <key type="string" value="access" />
-              <val type="string" value="rw" />
+              <val type="string" value="ro" />
             </entry>
             <entry>
               <key type="string" value="pdo" />
@@ -421,18 +409,18 @@
             </entry>
             <entry>
               <key type="string" value="type" />
-              <val type="numeric" value="1" />
+              <val type="numeric" value="8" />
             </entry>
             <entry>
               <key type="string" value="name" />
-              <val type="string">SlaveMap2</val>
+              <val type="string">ActualSpeed_RPM</val>
             </entry>
           </item>
         </val>
       </entry>
       <entry>
         <key type="string" value="name" />
-        <val type="string">SlaveMap2</val>
+        <val type="string">ActualSpeed_RPM</val>
       </entry>
       <entry>
         <key type="string" value="struct" />
@@ -442,15 +430,15 @@
   </entry>
   <entry>
     <key type="numeric" value="8194" />
-    <val type="dict" id="173748540" >
+    <val type="dict" id="95557288" >
       <entry>
         <key type="string" value="need" />
         <val type="False" value="" />
       </entry>
       <entry>
         <key type="string" value="values" />
-        <val type="list" id="173744396" >
-          <item type="dict" id="173749492" >
+        <val type="list" id="95266056" >
+          <item type="dict" id="95557560" >
             <entry>
               <key type="string" value="access" />
               <val type="string" value="rw" />
@@ -461,18 +449,18 @@
             </entry>
             <entry>
               <key type="string" value="type" />
-              <val type="numeric" value="1" />
+              <val type="numeric" value="3" />
             </entry>
             <entry>
               <key type="string" value="name" />
-              <val type="string">SlaveMap3</val>
+              <val type="string">TargetIq_mA</val>
             </entry>
           </item>
         </val>
       </entry>
       <entry>
         <key type="string" value="name" />
-        <val type="string">SlaveMap3</val>
+        <val type="string">TargetIq_mA</val>
       </entry>
       <entry>
         <key type="string" value="struct" />
@@ -482,18 +470,18 @@
   </entry>
   <entry>
     <key type="numeric" value="8195" />
-    <val type="dict" id="173749628" >
+    <val type="dict" id="95557832" >
       <entry>
         <key type="string" value="need" />
         <val type="False" value="" />
       </entry>
       <entry>
         <key type="string" value="values" />
-        <val type="list" id="173744460" >
-          <item type="dict" id="173749764" >
+        <val type="list" id="95266120" >
+          <item type="dict" id="95558104" >
             <entry>
               <key type="string" value="access" />
-              <val type="string" value="rw" />
+              <val type="string" value="ro" />
             </entry>
             <entry>
               <key type="string" value="pdo" />
@@ -501,18 +489,18 @@
             </entry>
             <entry>
               <key type="string" value="type" />
-              <val type="numeric" value="1" />
+              <val type="numeric" value="3" />
             </entry>
             <entry>
               <key type="string" value="name" />
-              <val type="string">SlaveMap4</val>
+              <val type="string">ActualIq_mA</val>
             </entry>
           </item>
         </val>
       </entry>
       <entry>
         <key type="string" value="name" />
-        <val type="string">SlaveMap4</val>
+        <val type="string">ActualIq_mA</val>
       </entry>
       <entry>
         <key type="string" value="struct" />
@@ -522,15 +510,15 @@
   </entry>
   <entry>
     <key type="numeric" value="8196" />
-    <val type="dict" id="173748676" >
+    <val type="dict" id="95558376" >
       <entry>
         <key type="string" value="need" />
         <val type="False" value="" />
       </entry>
       <entry>
         <key type="string" value="values" />
-        <val type="list" id="173744556" >
-          <item type="dict" id="173750036" >
+        <val type="list" id="95266184" >
+          <item type="dict" id="95558648" >
             <entry>
               <key type="string" value="access" />
               <val type="string" value="rw" />
@@ -541,18 +529,18 @@
             </entry>
             <entry>
               <key type="string" value="type" />
-              <val type="numeric" value="1" />
+              <val type="numeric" value="5" />
             </entry>
             <entry>
               <key type="string" value="name" />
-              <val type="string">SlaveMap5</val>
+              <val type="string">Motor_Enable</val>
             </entry>
           </item>
         </val>
       </entry>
       <entry>
         <key type="string" value="name" />
-        <val type="string">SlaveMap5</val>
+        <val type="string">Motor_Enable</val>
       </entry>
       <entry>
         <key type="string" value="struct" />
@@ -562,15 +550,15 @@
   </entry>
   <entry>
     <key type="numeric" value="8197" />
-    <val type="dict" id="173743340" >
+    <val type="dict" id="95558920" >
       <entry>
         <key type="string" value="need" />
         <val type="False" value="" />
       </entry>
       <entry>
         <key type="string" value="values" />
-        <val type="list" id="173744652" >
-          <item type="dict" id="173750308" >
+        <val type="list" id="95266248" >
+          <item type="dict" id="95559192" >
             <entry>
               <key type="string" value="access" />
               <val type="string" value="rw" />
@@ -602,15 +590,15 @@
   </entry>
   <entry>
     <key type="numeric" value="8198" />
-    <val type="dict" id="173749356" >
+    <val type="dict" id="95563848" >
       <entry>
         <key type="string" value="need" />
         <val type="False" value="" />
       </entry>
       <entry>
         <key type="string" value="values" />
-        <val type="list" id="173744780" >
-          <item type="dict" id="173750580" >
+        <val type="list" id="95266312" >
+          <item type="dict" id="95564120" >
             <entry>
               <key type="string" value="access" />
               <val type="string" value="rw" />
@@ -642,15 +630,15 @@
   </entry>
   <entry>
     <key type="numeric" value="8199" />
-    <val type="dict" id="173749220" >
+    <val type="dict" id="95564392" >
       <entry>
         <key type="string" value="need" />
         <val type="False" value="" />
       </entry>
       <entry>
         <key type="string" value="values" />
-        <val type="list" id="173744748" >
-          <item type="dict" id="173750852" >
+        <val type="list" id="95266376" >
+          <item type="dict" id="95564664" >
             <entry>
               <key type="string" value="access" />
               <val type="string" value="rw" />
@@ -682,15 +670,15 @@
   </entry>
   <entry>
     <key type="numeric" value="8200" />
-    <val type="dict" id="173749900" >
+    <val type="dict" id="95564936" >
       <entry>
         <key type="string" value="need" />
         <val type="False" value="" />
       </entry>
       <entry>
         <key type="string" value="values" />
-        <val type="list" id="173744812" >
-          <item type="dict" id="173751124" >
+        <val type="list" id="95266440" >
+          <item type="dict" id="95565208" >
             <entry>
               <key type="string" value="access" />
               <val type="string" value="rw" />
@@ -722,15 +710,15 @@
   </entry>
   <entry>
     <key type="numeric" value="8201" />
-    <val type="dict" id="173750172" >
+    <val type="dict" id="95565480" >
       <entry>
         <key type="string" value="need" />
         <val type="False" value="" />
       </entry>
       <entry>
         <key type="string" value="values" />
-        <val type="list" id="173744908" >
-          <item type="dict" id="173751396" >
+        <val type="list" id="95266504" >
+          <item type="dict" id="95565752" >
             <entry>
               <key type="string" value="access" />
               <val type="string" value="rw" />
@@ -762,15 +750,15 @@
   </entry>
   <entry>
     <key type="numeric" value="8202" />
-    <val type="dict" id="173750444" >
+    <val type="dict" id="95566024" >
       <entry>
         <key type="string" value="need" />
         <val type="False" value="" />
       </entry>
       <entry>
         <key type="string" value="values" />
-        <val type="list" id="173744876" >
-          <item type="dict" id="173751668" >
+        <val type="list" id="95266568" >
+          <item type="dict" id="95566296" >
             <entry>
               <key type="string" value="access" />
               <val type="string" value="rw" />
@@ -802,15 +790,15 @@
   </entry>
   <entry>
     <key type="numeric" value="8203" />
-    <val type="dict" id="173750716" >
+    <val type="dict" id="95566568" >
       <entry>
         <key type="string" value="need" />
         <val type="False" value="" />
       </entry>
       <entry>
         <key type="string" value="values" />
-        <val type="list" id="173745004" >
-          <item type="dict" id="173751940" >
+        <val type="list" id="95266632" >
+          <item type="dict" id="95566840" >
             <entry>
               <key type="string" value="access" />
               <val type="string" value="rw" />
@@ -842,15 +830,15 @@
   </entry>
   <entry>
     <key type="numeric" value="8204" />
-    <val type="dict" id="173750988" >
+    <val type="dict" id="95567112" >
       <entry>
         <key type="string" value="need" />
         <val type="False" value="" />
       </entry>
       <entry>
         <key type="string" value="values" />
-        <val type="list" id="173745036" >
-          <item type="dict" id="173752364" >
+        <val type="list" id="95266696" >
+          <item type="dict" id="95567384" >
             <entry>
               <key type="string" value="access" />
               <val type="string" value="rw" />
@@ -881,7 +869,7 @@
     </val>
   </entry>
 </attr>
-<attr name="DS302" type="dict" id="173751260" >
+<attr name="DS302" type="dict" id="95572040" >
 </attr>
 <attr name="ProfileName" type="string" value="DS-301" />
 <attr name="Type" type="string">slave</attr>

@@ -17,3 +17,594 @@
 3. 按电机参数增加反电动势和 dq 解耦前馈。
 4. 处理低速静摩擦和齿槽转矩。
 5. 重新整定速度 PI，再恢复高速闭环测试。
+
+---
+
+# FOC、CANopen 与 EtherCAT 整体架构规划
+
+详细的 CanFestival、OD 和 PDO 操作说明见
+[Core/CANopen/readme.md](../Core/CANopen/readme.md)。
+
+## 1. 架构目标
+
+后续架构需要同时满足：
+
+- FOC 电流环、速度环和状态机独立于通信协议；
+- CANopen 与 EtherCAT 共用同一套电机命令和反馈模型；
+- 硬件驱动、协议栈、通信适配层和电机应用层职责清晰；
+- 主要交互通过回调接口完成，避免模块之间直接访问全局变量；
+- CAN 或 EtherCAT 中断中不执行阻塞操作；
+- 新增通信协议时，不修改 FOC 核心算法；
+- 通讯丢失、故障和模式切换时能够安全停机；
+- 保留 CubeMX 自动生成文件，不与其重新生成流程冲突。
+
+## 2. 推荐目录结构
+
+CubeMX 生成的 `Core/Src`、`Core/Inc`、`Drivers` 和 `cmake/stm32cubemx`
+保持原位。用户代码按职责放置：
+
+```text
+Core/
+├── App/
+│   ├── Motor/
+│   │   ├── foc_app.c/.h
+│   │   ├── foc_control.c/.h
+│   │   ├── motor_state.c/.h
+│   │   └── motor_types.h
+│   ├── Communication/
+│   │   ├── comm_router.c/.h
+│   │   ├── canopen/
+│   │   │   ├── canopen_app.c/.h
+│   │   │   ├── canopen_inputs.c/.h
+│   │   │   └── canopen_outputs.c/.h
+│   │   └── ethercat/
+│   │       ├── ethercat_app.c/.h
+│   │       ├── ethercat_inputs.c/.h
+│   │       └── ethercat_outputs.c/.h
+│   ├── Services/
+│   │   ├── event_bus.c/.h
+│   │   ├── scheduler.c/.h
+│   │   └── settings.c/.h
+│   └── app_main.c/.h
+├── Protocol/
+│   ├── CANopen/
+│   │   ├── canfestival/
+│   │   ├── port/
+│   │   └── od/
+│   └── EtherCAT/
+│       ├── stack/
+│       ├── port/
+│       └── mapping/
+├── BSP/
+│   ├── can/
+│   │   ├── bsp_can.c/.h
+│   │   └── can_device.c/.h
+│   ├── adc/
+│   ├── encoder/
+│   ├── pwm/
+│   ├── uart/
+│   └── key/
+└── Config/
+    ├── app_config.h
+    ├── motor_config.h
+    └── comm_config.h
+```
+
+这只是目标结构。迁移时一次移动一个模块并保持工程可编译。
+
+## 3. 分层职责
+
+### APP/Motor
+
+负责所有与电机控制有关的语义：
+
+- FOC 电流环、速度环；
+- 电机模式；
+- 使能和禁用；
+- 目标值限幅；
+- 电机状态机；
+- 故障处理和恢复；
+- 控制源仲裁；
+- 反馈数据快照。
+
+APP 层不得包含：
+
+- CANopen COB-ID；
+- EtherCAT PDO 索引；
+- `canDispatch()`、`sendPDOevent()`；
+- FDCAN 或 EtherCAT ESC 寄存器操作。
+
+### APP/Communication
+
+负责协议数据与内部电机模型之间的转换：
+
+- 把 CANopen/EtherCAT 命令转换为 `MotorCommand_t`；
+- 把 `MotorFeedback_t` 写回协议对象；
+- 协议通讯状态监控；
+- 通讯故障通知；
+- 不直接改变电机输出，不直接写 PWM。
+
+### Protocol/CANopen
+
+负责：
+
+- CanFestival 协议栈；
+- NMT、SDO、PDO、Heartbeat、EMCY、SYNC；
+- 对象字典；
+- FDCAN 收发移植；
+- 软件定时器。
+
+### Protocol/EtherCAT
+
+负责：
+
+- EtherCAT 主/从站协议栈；
+- 过程数据交换；
+- PDO 映射；
+- ESC 或网络接口适配；
+- 分布式时钟和状态机。
+
+具体使用何种 EtherCAT 方案应在硬件确定后选择，例如 LAN9252/ET1100
+从站控制器或软件从站栈。通信适配层接口不应依赖具体方案。
+
+### BSP
+
+负责具体 STM32 外设：
+
+- FDCAN；
+- SPI/ESC；
+- ADC；
+- TIM/PWM；
+- 编码器；
+- UART；
+- GPIO 和按键。
+
+BSP 只提供设备和数据操作，不包含电机控制与协议语义。
+
+## 4. 共用数据模型
+
+CANopen 与 EtherCAT 都使用同一套内部结构体。
+
+```c
+typedef enum
+{
+    MOTOR_SOURCE_NONE = 0,
+    MOTOR_SOURCE_LOCAL,
+    MOTOR_SOURCE_CANOPEN,
+    MOTOR_SOURCE_ETHERCAT
+} MotorCommandSource_t;
+
+typedef enum
+{
+    MOTOR_MODE_DISABLED = 0,
+    MOTOR_MODE_CURRENT,
+    MOTOR_MODE_SPEED,
+    MOTOR_MODE_POSITION
+} MotorMode_t;
+
+typedef struct
+{
+    MotorCommandSource_t source;
+    MotorMode_t mode;
+    float target_speed_rpm;
+    float target_iq_ma;
+    int32_t target_position_urad;
+    uint16_t control_word;
+    uint8_t enable_request;
+} MotorCommand_t;
+
+typedef struct
+{
+    float actual_speed_rpm;
+    float actual_iq_ma;
+    float actual_id_ma;
+    int32_t actual_position_urad;
+    float speed_error_rpm;
+    uint16_t bus_voltage_mv;
+    int16_t temperature_dc;
+    uint16_t status_word;
+    uint16_t fault_code;
+} MotorFeedback_t;
+```
+
+所有通信协议只负责把这些字段映射到各自对象，不直接操作 FOC 全局变量。
+
+## 5. 回调框架
+
+回调分为两组：
+
+1. 通信层向电机 APP 提交命令；
+2. 电机 APP 向通信层发布反馈、状态和故障。
+
+### 电机命令回调
+
+```c
+typedef struct
+{
+    void *context;
+
+    bool (*submit_command)(
+        void *context,
+        const MotorCommand_t *command);
+
+    bool (*request_enable)(
+        void *context,
+        MotorCommandSource_t source,
+        bool enable);
+
+    bool (*request_fault_reset)(
+        void *context,
+        MotorCommandSource_t source);
+} MotorCommandCallbacks_t;
+```
+
+通信适配层通过该接口提交命令。
+
+最终是否接受命令由 `MotorApp` 决定，通信层不能绕过：
+
+- 通讯来源优先级；
+- 当前电机状态；
+- 目标值范围；
+- 故障状态；
+- 通讯超时。
+
+### 电机事件回调
+
+```c
+typedef enum
+{
+    MOTOR_EVENT_FEEDBACK = 1UL << 0,
+    MOTOR_EVENT_STATUS   = 1UL << 1,
+    MOTOR_EVENT_FAULT    = 1UL << 2,
+    MOTOR_EVENT_STATE    = 1UL << 3
+} MotorEventMask_t;
+
+typedef void (*MotorEventCallback_t)(
+    void *context,
+    MotorEventMask_t event,
+    const void *data);
+
+typedef struct
+{
+    MotorEventMask_t mask;
+    MotorEventCallback_t callback;
+    void *context;
+} MotorEventSubscriber_t;
+```
+
+电机 APP 产生反馈和状态事件：
+
+```text
+MOTOR_EVENT_FEEDBACK -> CANopen 更新 TPDO 对象
+                     -> EtherCAT 更新 TxPDO 对象
+
+MOTOR_EVENT_STATE    -> 更新状态字和运行模式显示
+
+MOTOR_EVENT_FAULT    -> CANopen EMCY / EtherCAT AL StatusCode
+```
+
+### 事件总线实现建议
+
+使用固定大小的静态订阅表，不使用动态内存：
+
+```c
+#define MOTOR_EVENT_SUBSCRIBER_MAX 4U
+
+bool MotorEvent_Subscribe(
+    const MotorEventSubscriber_t *subscriber);
+
+void MotorEvent_Publish(
+    MotorEventMask_t event,
+    const void *data);
+```
+
+最多只允许少量固定订阅者：
+
+- CANopen；
+- EtherCAT；
+- 调试日志；
+- 可选本地 HMI。
+
+### 回调规则
+
+所有回调必须满足：
+
+- 非阻塞；
+- 不调用 `HAL_Delay()`；
+- 不执行 `printf()`；
+- 不动态申请内存；
+- 不长时间关闭中断；
+- 不在 20 kHz 电流中断中执行协议处理；
+- ISR 只记录事件或写队列，实际回调放入主循环/调度任务。
+
+## 6. 硬件回调边界
+
+HAL/BSP 可以向上提供数据就绪回调：
+
+```c
+typedef struct
+{
+    void (*on_current_sample)(
+        const BspCurrentSample_t *sample);
+
+    void (*on_encoder_sample)(
+        const BspEncoderSample_t *sample);
+
+    void (*on_can_frame)(
+        const BspCanFrame_t *frame);
+} BspEventCallbacks_t;
+```
+
+但高频控制回调必须非常短：
+
+```text
+ADC 完成
+ -> 采样电流
+ -> FOC 电流环计算
+ -> 更新 PWM
+```
+
+CAN/EtherCAT 接收回调只负责入队：
+
+```text
+串行通信接收中断
+ -> 拷贝帧到队列
+ -> 通知主循环
+```
+
+## 7. 命令仲裁
+
+CANopen 和 EtherCAT 不能同时无约束地修改电机目标值。
+
+建议增加 `CommunicationCommandRouter`：
+
+```c
+bool CommRouter_Submit(
+    MotorCommandSource_t source,
+    const MotorCommand_t *command);
+
+void CommRouter_Process(
+    MotorCommand_t *active_command);
+```
+
+仲裁规则建议：
+
+1. 本地调试源优先级最高；
+2. EtherCAT 和 CANopen 同时在线时，默认选择唯一活动主站；
+3. 通信源超过超时时间没有更新时自动释放控制权；
+4. 失去控制权或全部通信离线时，目标速度、Iq 和使能清零；
+5. 所有源都必须经过相同限幅和状态机检查。
+
+禁止以下写法：
+
+```c
+Target_speed = TargetSpeed_RPM;
+motor_state = DriveEnable;
+```
+
+应由命令路由器和电机状态机统一决定。
+
+## 8. 反馈快照
+
+20 kHz 电流环中的变量会持续变化。TPDO 或 EtherCAT PDO 不能直接读取一个正在变化的
+混合数据集合。
+
+建议使用反馈快照：
+
+```c
+void MotorApp_CaptureFeedback(MotorFeedback_t *feedback);
+```
+
+流程：
+
+```text
+短暂保护关键数据
+ -> 复制速度、电流、电压、温度、状态
+ -> 恢复中断
+ -> 在非中断上下文更新时间戳
+ -> 发布反馈事件
+```
+
+FOC 控制变量继续归电机 APP 所有，通信对象字典只保存协议交换副本。
+
+## 9. CANopen 适配
+
+CANopen 适配层建议：
+
+```text
+canopen_inputs.c
+    对象字典 RPDO 变量 -> MotorCommand_t -> 命令回调
+
+canopen_outputs.c
+    MotorFeedback_t -> 对象字典 TPDO 变量
+
+canopen_app.c
+    CanFestival 初始化、轮询、状态检查和周期调度
+```
+
+PDO 映射仍在 `FocSlave.od` 中配置，不在 C 代码中硬编码。
+
+推荐 PDO：
+
+```text
+RPDO1 0x201：控制字、目标速度、目标 Iq、使能
+TPDO1 0x181：状态字、实际速度、实际 Iq
+TPDO2 0x281：Id、母线电压、温度、故障
+```
+
+## 10. EtherCAT 适配
+
+EtherCAT 适配层使用同一套电机回调：
+
+```text
+ethercat_inputs.c
+    TxPDO -> MotorCommand_t -> 命令回调
+
+ethercat_outputs.c
+    MotorFeedback_t -> RxPDO
+```
+
+具体 EtherCAT 对象应优先使用 CiA 402：
+
+```text
+0x6040 Controlword
+0x6041 Statusword
+0x6060 Modes of operation
+0x6061 Modes of operation display
+0x6064 Position actual value
+0x606C Velocity actual value
+0x6071 Target torque
+0x6077 Torque actual value
+0x607A Target position
+0x60FF Target velocity
+```
+
+CANopen 和 EtherCAT 最终应共用同一个电机状态机，而不是分别实现两套使能逻辑。
+
+## 11. 电机状态机
+
+建议状态：
+
+```text
+INIT
+ -> SELF_TEST
+ -> READY
+ -> ENABLED
+ -> FAULT
+```
+
+如果需要 CiA 402，可进一步映射为：
+
+```text
+Switch On Disabled
+Ready to Switch On
+Switched On
+Operation Enabled
+Quick Stop Active
+Fault Reaction Active
+Fault
+```
+
+协议适配层只提交控制字和模式，所有状态迁移由电机 APP 完成。
+
+## 12. 调度周期建议
+
+```text
+20 kHz：
+    ADC 电流环、Clarke/Park、电流 PI、SVPWM
+
+1 kHz：
+    编码器和速度测量、系统监控、按键扫描
+
+100 Hz：
+    速度环、控制命令更新
+
+50~100 Hz：
+    CANopen TPDO 反馈
+
+EtherCAT：
+    按主站配置的 DC/PDO 周期执行
+
+主循环：
+    CanFestival CAN 帧分发
+    EtherCAT 非实时任务
+    命令仲裁
+    事件回调分发
+    串口调试
+```
+
+当前 `UserFoc_Process()` 中的 `HAL_Delay(100)` 必须移除或移到低优先级调试任务，
+否则会阻塞 CANopen、EtherCAT 和反馈发布。
+
+## 13. 故障与通信保护
+
+必须建立统一故障码：
+
+```text
+过流
+过压
+欠压
+过温
+编码器错误
+校准失败
+CanFestival 通讯超时
+EtherCAT 工作计数器错误
+EtherCAT 状态机错误
+命令源丢失
+```
+
+故障通过回调发布：
+
+```text
+MotorFault_t
+ -> CANopen EMCY
+ -> EtherCAT AL StatusCode
+ -> 本地状态字
+ -> 调试日志
+```
+
+## 14. 分阶段迁移计划
+
+### 阶段 1：冻结 CANopen 功能
+
+- 完成现有 SDO 对象；
+- 修正 TPDO 映射；
+- 验证 NMT、Heartbeat、SDO；
+- 保持当前工程可编译。
+
+### 阶段 2：定义电机公共模型
+
+- 新增 `motor_types.h`；
+- 引入 `MotorCommand_t`、`MotorFeedback_t`；
+- 不改变控制行为。
+
+### 阶段 3：引入命令和事件回调
+
+- 电机 APP 提供命令回调；
+- CANopen 适配层改为提交 `MotorCommand_t`；
+- 反馈通过事件回调发布；
+- 禁止通信层直接写 `Target_speed`、`foc_iq_ref` 和 `motor_state`。
+
+### 阶段 4：整理 BSP/HAL
+
+- FDCAN、ADC、PWM、编码器从 APP 中移出；
+- BSP 只暴露设备接口和事件；
+- CubeMX 生成文件保持原位。
+
+### 阶段 5：整理调度器
+
+- 移除主循环阻塞延时；
+- 建立 1 ms 节拍；
+- 分离高频控制任务、通信任务和调试任务。
+
+### 阶段 6：CANopen 架构迁移
+
+- 将 `canopen_app.c` 移到 `App/Communication/canopen`；
+- 保留 `Protocol/CANopen` 为协议和移植层；
+- OD 仍是 PDO 映射唯一来源。
+
+### 阶段 7：接入 EtherCAT
+
+- 实现 EtherCAT 适配器；
+- 复用同一 `MotorCommand_t` 和 `MotorFeedback_t`；
+- 接入命令仲裁；
+- 完成 EtherCAT PDO 与故障映射。
+
+### 阶段 8：CiA 402
+
+- 增加标准对象；
+- 完成 CiA 402 状态机；
+- CANopen 与 EtherCAT 共用。
+
+## 15. 当前优先任务
+
+在开始大规模目录迁移前，先完成：
+
+1. `0x2000` 到 `0x2004` 的 FOC 核心对象；
+2. `canopen_app.c` 的 FOC 变量同步；
+3. 重做合法且不超过 8 字节的 RPDO1/TPDO1；
+4. 移除主循环 `HAL_Delay(100)`；
+5. PCAN 验证 SDO 和 PDO；
+6. 再开始 APP/BSP/Protocol 目录重构。
+
+架构重构必须保持每一步可编译、可上板、可回退。

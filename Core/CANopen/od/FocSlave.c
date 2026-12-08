@@ -6,11 +6,11 @@
 /**************************************************************************/
 /* Declaration of mapped variables                                        */
 /**************************************************************************/
-UNS8 SlaveMap1 = 0x0;		/* Mapped at index 0x2000, subindex 0x00 */
-UNS8 SlaveMap2 = 0x0;		/* Mapped at index 0x2001, subindex 0x00 */
-UNS8 SlaveMap3 = 0x0;		/* Mapped at index 0x2002, subindex 0x00 */
-UNS8 SlaveMap4 = 0x0;		/* Mapped at index 0x2003, subindex 0x00 */
-UNS8 SlaveMap5 = 0x0;		/* Mapped at index 0x2004, subindex 0x00 */
+REAL32 TargetSpeed_RPM = 0.000000;		/* Mapped at index 0x2000, subindex 0x00 */
+REAL32 ActualSpeed_RPM = 0.000000;		/* Mapped at index 0x2001, subindex 0x00 */
+INTEGER16 TargetIq_mA = 0x0;		/* Mapped at index 0x2002, subindex 0x00 */
+INTEGER16 ActualIq_mA = 0x0;		/* Mapped at index 0x2003, subindex 0x00 */
+UNS8 Motor_Enable = 0x0;		/* Mapped at index 0x2004, subindex 0x00 */
 UNS8 SlaveMap6 = 0x0;		/* Mapped at index 0x2005, subindex 0x00 */
 UNS8 SlaveMap7 = 0x0;		/* Mapped at index 0x2006, subindex 0x00 */
 UNS8 SlaveMap8 = 0x0;		/* Mapped at index 0x2007, subindex 0x00 */
@@ -158,7 +158,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
                     UNS32 FocSlave_obj1016[]={0};
 
 /* index 0x1017 :   Producer Heartbeat Time. */
-                    UNS16 FocSlave_obj1017 = 0x0;	/* 0 */
+                    UNS16 FocSlave_obj1017 = 0x3E8;	/* 1000 */
                     subindex FocSlave_Index1017[] = 
                      {
                        { RW, uint16, sizeof (UNS16), (void*)&FocSlave_obj1017, NULL }
@@ -190,10 +190,45 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
                        { RO, uint32, sizeof (UNS32), (void*)&FocSlave_obj1200_COB_ID_Server_to_Client_Transmit_SDO, NULL }
                      };
 
+/* index 0x1400 :   Receive PDO 1 Parameter. */
+                    UNS8 FocSlave_highestSubIndex_obj1400 = 6; /* number of subindex - 1*/
+                    UNS32 FocSlave_obj1400_COB_ID_used_by_PDO = 0x200;	/* 512 */
+                    UNS8 FocSlave_obj1400_Transmission_Type = 0xFF;	/* 255 */
+                    UNS16 FocSlave_obj1400_Inhibit_Time = 0x0;	/* 0 */
+                    UNS8 FocSlave_obj1400_Compatibility_Entry = 0x0;	/* 0 */
+                    UNS16 FocSlave_obj1400_Event_Timer = 0x0;	/* 0 */
+                    UNS8 FocSlave_obj1400_SYNC_start_value = 0x0;	/* 0 */
+                    subindex FocSlave_Index1400[] = 
+                     {
+                       { RO, uint8, sizeof (UNS8), (void*)&FocSlave_highestSubIndex_obj1400, NULL },
+                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1400_COB_ID_used_by_PDO, NULL },
+                       { RW, uint8, sizeof (UNS8), (void*)&FocSlave_obj1400_Transmission_Type, NULL },
+                       { RW, uint16, sizeof (UNS16), (void*)&FocSlave_obj1400_Inhibit_Time, NULL },
+                       { RW, uint8, sizeof (UNS8), (void*)&FocSlave_obj1400_Compatibility_Entry, NULL },
+                       { RW, uint16, sizeof (UNS16), (void*)&FocSlave_obj1400_Event_Timer, NULL },
+                       { RW, uint8, sizeof (UNS8), (void*)&FocSlave_obj1400_SYNC_start_value, NULL }
+                     };
+
+/* index 0x1600 :   Receive PDO 1 Mapping. */
+                    UNS8 FocSlave_highestSubIndex_obj1600 = 3; /* number of subindex - 1*/
+                    UNS32 FocSlave_obj1600[] = 
+                    {
+                      0x20000020,	/* 536870944 */
+                      0x20020010,	/* 537002000 */
+                      0x20040008	/* 537133064 */
+                    };
+                    subindex FocSlave_Index1600[] = 
+                     {
+                       { RW, uint8, sizeof (UNS8), (void*)&FocSlave_highestSubIndex_obj1600, NULL },
+                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1600[0], NULL },
+                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1600[1], NULL },
+                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1600[2], NULL }
+                     };
+
 /* index 0x1800 :   Transmit PDO 1 Parameter. */
                     UNS8 FocSlave_highestSubIndex_obj1800 = 5; /* number of subindex - 1*/
                     UNS32 FocSlave_obj1800_COB_ID_used_by_PDO = 0x180;	/* 384 */
-                    UNS8 FocSlave_obj1800_Transmission_Type = 0x0;	/* 0 */
+                    UNS8 FocSlave_obj1800_Transmission_Type = 0xFF;	/* 255 */
                     UNS16 FocSlave_obj1800_Inhibit_Time = 0x0;	/* 0 */
                     UNS8 FocSlave_obj1800_Compatibility_Entry = 0x0;	/* 0 */
                     UNS16 FocSlave_obj1800_Event_Timer = 0x0;	/* 0 */
@@ -208,12 +243,13 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
                      };
 
 /* index 0x1801 :   Transmit PDO 2 Parameter. */
-                    UNS8 FocSlave_highestSubIndex_obj1801 = 5; /* number of subindex - 1*/
+                    UNS8 FocSlave_highestSubIndex_obj1801 = 6; /* number of subindex - 1*/
                     UNS32 FocSlave_obj1801_COB_ID_used_by_PDO = 0x280;	/* 640 */
-                    UNS8 FocSlave_obj1801_Transmission_Type = 0x0;	/* 0 */
+                    UNS8 FocSlave_obj1801_Transmission_Type = 0xFF;	/* 255 */
                     UNS16 FocSlave_obj1801_Inhibit_Time = 0x0;	/* 0 */
                     UNS8 FocSlave_obj1801_Compatibility_Entry = 0x0;	/* 0 */
                     UNS16 FocSlave_obj1801_Event_Timer = 0x0;	/* 0 */
+                    UNS8 FocSlave_obj1801_SYNC_start_value = 0x0;	/* 0 */
                     subindex FocSlave_Index1801[] = 
                      {
                        { RO, uint8, sizeof (UNS8), (void*)&FocSlave_highestSubIndex_obj1801, NULL },
@@ -221,166 +257,68 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
                        { RW, uint8, sizeof (UNS8), (void*)&FocSlave_obj1801_Transmission_Type, NULL },
                        { RW, uint16, sizeof (UNS16), (void*)&FocSlave_obj1801_Inhibit_Time, NULL },
                        { RW, uint8, sizeof (UNS8), (void*)&FocSlave_obj1801_Compatibility_Entry, NULL },
-                       { RW, uint16, sizeof (UNS16), (void*)&FocSlave_obj1801_Event_Timer, NULL }
-                     };
-
-/* index 0x1802 :   Transmit PDO 3 Parameter. */
-                    UNS8 FocSlave_highestSubIndex_obj1802 = 5; /* number of subindex - 1*/
-                    UNS32 FocSlave_obj1802_COB_ID_used_by_PDO = 0x380;	/* 896 */
-                    UNS8 FocSlave_obj1802_Transmission_Type = 0xFF;	/* 255 */
-                    UNS16 FocSlave_obj1802_Inhibit_Time = 0x1388;	/* 5000 */
-                    UNS8 FocSlave_obj1802_Compatibility_Entry = 0x0;	/* 0 */
-                    UNS16 FocSlave_obj1802_Event_Timer = 0x3E8;	/* 1000 */
-                    subindex FocSlave_Index1802[] = 
-                     {
-                       { RO, uint8, sizeof (UNS8), (void*)&FocSlave_highestSubIndex_obj1802, NULL },
-                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1802_COB_ID_used_by_PDO, NULL },
-                       { RW, uint8, sizeof (UNS8), (void*)&FocSlave_obj1802_Transmission_Type, NULL },
-                       { RW, uint16, sizeof (UNS16), (void*)&FocSlave_obj1802_Inhibit_Time, NULL },
-                       { RW, uint8, sizeof (UNS8), (void*)&FocSlave_obj1802_Compatibility_Entry, NULL },
-                       { RW, uint16, sizeof (UNS16), (void*)&FocSlave_obj1802_Event_Timer, NULL }
-                     };
-
-/* index 0x1803 :   Transmit PDO 4 Parameter. */
-                    UNS8 FocSlave_highestSubIndex_obj1803 = 5; /* number of subindex - 1*/
-                    UNS32 FocSlave_obj1803_COB_ID_used_by_PDO = 0x480;	/* 1152 */
-                    UNS8 FocSlave_obj1803_Transmission_Type = 0xFC;	/* 252 */
-                    UNS16 FocSlave_obj1803_Inhibit_Time = 0x0;	/* 0 */
-                    UNS8 FocSlave_obj1803_Compatibility_Entry = 0x0;	/* 0 */
-                    UNS16 FocSlave_obj1803_Event_Timer = 0x0;	/* 0 */
-                    subindex FocSlave_Index1803[] = 
-                     {
-                       { RO, uint8, sizeof (UNS8), (void*)&FocSlave_highestSubIndex_obj1803, NULL },
-                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1803_COB_ID_used_by_PDO, NULL },
-                       { RW, uint8, sizeof (UNS8), (void*)&FocSlave_obj1803_Transmission_Type, NULL },
-                       { RW, uint16, sizeof (UNS16), (void*)&FocSlave_obj1803_Inhibit_Time, NULL },
-                       { RW, uint8, sizeof (UNS8), (void*)&FocSlave_obj1803_Compatibility_Entry, NULL },
-                       { RW, uint16, sizeof (UNS16), (void*)&FocSlave_obj1803_Event_Timer, NULL }
-                     };
-
-/* index 0x1804 :   Transmit PDO 5 Parameter. */
-                    UNS8 FocSlave_highestSubIndex_obj1804 = 5; /* number of subindex - 1*/
-                    UNS32 FocSlave_obj1804_COB_ID_used_by_PDO = 0x401;	/* 1025 */
-                    UNS8 FocSlave_obj1804_Transmission_Type = 0xFD;	/* 253 */
-                    UNS16 FocSlave_obj1804_Inhibit_Time = 0x0;	/* 0 */
-                    UNS8 FocSlave_obj1804_Compatibility_Entry = 0x0;	/* 0 */
-                    UNS16 FocSlave_obj1804_Event_Timer = 0x0;	/* 0 */
-                    subindex FocSlave_Index1804[] = 
-                     {
-                       { RO, uint8, sizeof (UNS8), (void*)&FocSlave_highestSubIndex_obj1804, NULL },
-                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1804_COB_ID_used_by_PDO, NULL },
-                       { RW, uint8, sizeof (UNS8), (void*)&FocSlave_obj1804_Transmission_Type, NULL },
-                       { RW, uint16, sizeof (UNS16), (void*)&FocSlave_obj1804_Inhibit_Time, NULL },
-                       { RW, uint8, sizeof (UNS8), (void*)&FocSlave_obj1804_Compatibility_Entry, NULL },
-                       { RW, uint16, sizeof (UNS16), (void*)&FocSlave_obj1804_Event_Timer, NULL }
+                       { RW, uint16, sizeof (UNS16), (void*)&FocSlave_obj1801_Event_Timer, NULL },
+                       { RW, uint8, sizeof (UNS8), (void*)&FocSlave_obj1801_SYNC_start_value, NULL }
                      };
 
 /* index 0x1A00 :   Transmit PDO 1 Mapping. */
-                    UNS8 FocSlave_highestSubIndex_obj1A00 = 10; /* number of subindex - 1*/
+                    UNS8 FocSlave_highestSubIndex_obj1A00 = 2; /* number of subindex - 1*/
                     UNS32 FocSlave_obj1A00[] = 
                     {
-                      0x20000001,	/* 536870913 */
-                      0x20010001,	/* 536936449 */
-                      0x20020001,	/* 537001985 */
-                      0x20030001,	/* 537067521 */
-                      0x20040001,	/* 537133057 */
-                      0x20050001,	/* 537198593 */
-                      0x20060001,	/* 537264129 */
-                      0x20070001,	/* 537329665 */
-                      0x20080008,	/* 537395208 */
-                      0x20090020	/* 537460768 */
+                      0x20010020,	/* 536936480 */
+                      0x20030010	/* 537067536 */
                     };
                     subindex FocSlave_Index1A00[] = 
                      {
                        { RW, uint8, sizeof (UNS8), (void*)&FocSlave_highestSubIndex_obj1A00, NULL },
                        { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A00[0], NULL },
-                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A00[1], NULL },
-                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A00[2], NULL },
-                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A00[3], NULL },
-                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A00[4], NULL },
-                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A00[5], NULL },
-                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A00[6], NULL },
-                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A00[7], NULL },
-                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A00[8], NULL },
-                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A00[9], NULL }
+                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A00[1], NULL }
                      };
 
 /* index 0x1A01 :   Transmit PDO 2 Mapping. */
-                    UNS8 FocSlave_highestSubIndex_obj1A01 = 1; /* number of subindex - 1*/
+                    UNS8 FocSlave_highestSubIndex_obj1A01 = 3; /* number of subindex - 1*/
                     UNS32 FocSlave_obj1A01[] = 
                     {
-                      0x200A0010	/* 537526288 */
+                      0x20000020,	/* 536870944 */
+                      0x20020010,	/* 537002000 */
+                      0x20040008	/* 537133064 */
                     };
                     subindex FocSlave_Index1A01[] = 
                      {
                        { RW, uint8, sizeof (UNS8), (void*)&FocSlave_highestSubIndex_obj1A01, NULL },
-                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A01[0], NULL }
+                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A01[0], NULL },
+                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A01[1], NULL },
+                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A01[2], NULL }
                      };
 
-/* index 0x1A02 :   Transmit PDO 3 Mapping. */
-                    UNS8 FocSlave_highestSubIndex_obj1A02 = 1; /* number of subindex - 1*/
-                    UNS32 FocSlave_obj1A02[] = 
-                    {
-                      0x200B0010	/* 537591824 */
-                    };
-                    subindex FocSlave_Index1A02[] = 
-                     {
-                       { RW, uint8, sizeof (UNS8), (void*)&FocSlave_highestSubIndex_obj1A02, NULL },
-                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A02[0], NULL }
-                     };
-
-/* index 0x1A03 :   Transmit PDO 4 Mapping. */
-                    UNS8 FocSlave_highestSubIndex_obj1A03 = 1; /* number of subindex - 1*/
-                    UNS32 FocSlave_obj1A03[] = 
-                    {
-                      0x200C0010	/* 537657360 */
-                    };
-                    subindex FocSlave_Index1A03[] = 
-                     {
-                       { RW, uint8, sizeof (UNS8), (void*)&FocSlave_highestSubIndex_obj1A03, NULL },
-                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A03[0], NULL }
-                     };
-
-/* index 0x1A04 :   Transmit PDO 5 Mapping. */
-                    UNS8 FocSlave_highestSubIndex_obj1A04 = 1; /* number of subindex - 1*/
-                    UNS32 FocSlave_obj1A04[] = 
-                    {
-                      0x200C0010	/* 537657360 */
-                    };
-                    subindex FocSlave_Index1A04[] = 
-                     {
-                       { RW, uint8, sizeof (UNS8), (void*)&FocSlave_highestSubIndex_obj1A04, NULL },
-                       { RW, uint32, sizeof (UNS32), (void*)&FocSlave_obj1A04[0], NULL }
-                     };
-
-/* index 0x2000 :   Mapped variable SlaveMap1 */
+/* index 0x2000 :   Mapped variable TargetSpeed_RPM */
                     subindex FocSlave_Index2000[] = 
                      {
-                       { RW, boolean, sizeof (UNS8), (void*)&SlaveMap1, NULL }
+                       { RW, real32, sizeof (REAL32), (void*)&TargetSpeed_RPM, NULL }
                      };
 
-/* index 0x2001 :   Mapped variable SlaveMap2 */
+/* index 0x2001 :   Mapped variable ActualSpeed_RPM */
                     subindex FocSlave_Index2001[] = 
                      {
-                       { RW, boolean, sizeof (UNS8), (void*)&SlaveMap2, NULL }
+                       { RO, real32, sizeof (REAL32), (void*)&ActualSpeed_RPM, NULL }
                      };
 
-/* index 0x2002 :   Mapped variable SlaveMap3 */
+/* index 0x2002 :   Mapped variable TargetIq_mA */
                     subindex FocSlave_Index2002[] = 
                      {
-                       { RW, boolean, sizeof (UNS8), (void*)&SlaveMap3, NULL }
+                       { RW, int16, sizeof (INTEGER16), (void*)&TargetIq_mA, NULL }
                      };
 
-/* index 0x2003 :   Mapped variable SlaveMap4 */
+/* index 0x2003 :   Mapped variable ActualIq_mA */
                     subindex FocSlave_Index2003[] = 
                      {
-                       { RW, boolean, sizeof (UNS8), (void*)&SlaveMap4, NULL }
+                       { RO, int16, sizeof (INTEGER16), (void*)&ActualIq_mA, NULL }
                      };
 
-/* index 0x2004 :   Mapped variable SlaveMap5 */
+/* index 0x2004 :   Mapped variable Motor_Enable */
                     subindex FocSlave_Index2004[] = 
                      {
-                       { RW, boolean, sizeof (UNS8), (void*)&SlaveMap5, NULL }
+                       { RW, uint8, sizeof (UNS8), (void*)&Motor_Enable, NULL }
                      };
 
 /* index 0x2005 :   Mapped variable SlaveMap6 */
@@ -448,16 +386,12 @@ const indextable FocSlave_objdict[] =
   { (subindex*)FocSlave_Index1017,sizeof(FocSlave_Index1017)/sizeof(FocSlave_Index1017[0]), 0x1017},
   { (subindex*)FocSlave_Index1018,sizeof(FocSlave_Index1018)/sizeof(FocSlave_Index1018[0]), 0x1018},
   { (subindex*)FocSlave_Index1200,sizeof(FocSlave_Index1200)/sizeof(FocSlave_Index1200[0]), 0x1200},
+  { (subindex*)FocSlave_Index1400,sizeof(FocSlave_Index1400)/sizeof(FocSlave_Index1400[0]), 0x1400},
+  { (subindex*)FocSlave_Index1600,sizeof(FocSlave_Index1600)/sizeof(FocSlave_Index1600[0]), 0x1600},
   { (subindex*)FocSlave_Index1800,sizeof(FocSlave_Index1800)/sizeof(FocSlave_Index1800[0]), 0x1800},
   { (subindex*)FocSlave_Index1801,sizeof(FocSlave_Index1801)/sizeof(FocSlave_Index1801[0]), 0x1801},
-  { (subindex*)FocSlave_Index1802,sizeof(FocSlave_Index1802)/sizeof(FocSlave_Index1802[0]), 0x1802},
-  { (subindex*)FocSlave_Index1803,sizeof(FocSlave_Index1803)/sizeof(FocSlave_Index1803[0]), 0x1803},
-  { (subindex*)FocSlave_Index1804,sizeof(FocSlave_Index1804)/sizeof(FocSlave_Index1804[0]), 0x1804},
   { (subindex*)FocSlave_Index1A00,sizeof(FocSlave_Index1A00)/sizeof(FocSlave_Index1A00[0]), 0x1A00},
   { (subindex*)FocSlave_Index1A01,sizeof(FocSlave_Index1A01)/sizeof(FocSlave_Index1A01[0]), 0x1A01},
-  { (subindex*)FocSlave_Index1A02,sizeof(FocSlave_Index1A02)/sizeof(FocSlave_Index1A02[0]), 0x1A02},
-  { (subindex*)FocSlave_Index1A03,sizeof(FocSlave_Index1A03)/sizeof(FocSlave_Index1A03[0]), 0x1A03},
-  { (subindex*)FocSlave_Index1A04,sizeof(FocSlave_Index1A04)/sizeof(FocSlave_Index1A04[0]), 0x1A04},
   { (subindex*)FocSlave_Index2000,sizeof(FocSlave_Index2000)/sizeof(FocSlave_Index2000[0]), 0x2000},
   { (subindex*)FocSlave_Index2001,sizeof(FocSlave_Index2001)/sizeof(FocSlave_Index2001[0]), 0x2001},
   { (subindex*)FocSlave_Index2002,sizeof(FocSlave_Index2002)/sizeof(FocSlave_Index2002[0]), 0x2002},
@@ -489,29 +423,25 @@ const indextable * FocSlave_scanIndexOD (CO_Data *d, UNS16 wIndex, UNS32 * error
 		case 0x1017: i = 8;break;
 		case 0x1018: i = 9;break;
 		case 0x1200: i = 10;break;
-		case 0x1800: i = 11;break;
-		case 0x1801: i = 12;break;
-		case 0x1802: i = 13;break;
-		case 0x1803: i = 14;break;
-		case 0x1804: i = 15;break;
-		case 0x1A00: i = 16;break;
-		case 0x1A01: i = 17;break;
-		case 0x1A02: i = 18;break;
-		case 0x1A03: i = 19;break;
-		case 0x1A04: i = 20;break;
-		case 0x2000: i = 21;break;
-		case 0x2001: i = 22;break;
-		case 0x2002: i = 23;break;
-		case 0x2003: i = 24;break;
-		case 0x2004: i = 25;break;
-		case 0x2005: i = 26;break;
-		case 0x2006: i = 27;break;
-		case 0x2007: i = 28;break;
-		case 0x2008: i = 29;break;
-		case 0x2009: i = 30;break;
-		case 0x200A: i = 31;break;
-		case 0x200B: i = 32;break;
-		case 0x200C: i = 33;break;
+		case 0x1400: i = 11;break;
+		case 0x1600: i = 12;break;
+		case 0x1800: i = 13;break;
+		case 0x1801: i = 14;break;
+		case 0x1A00: i = 15;break;
+		case 0x1A01: i = 16;break;
+		case 0x2000: i = 17;break;
+		case 0x2001: i = 18;break;
+		case 0x2002: i = 19;break;
+		case 0x2003: i = 20;break;
+		case 0x2004: i = 21;break;
+		case 0x2005: i = 22;break;
+		case 0x2006: i = 23;break;
+		case 0x2007: i = 24;break;
+		case 0x2008: i = 25;break;
+		case 0x2009: i = 26;break;
+		case 0x200A: i = 27;break;
+		case 0x200B: i = 28;break;
+		case 0x200C: i = 29;break;
 		default:
 			*errorCode = OD_NO_SUCH_OBJECT;
 			return NULL;
@@ -525,24 +455,24 @@ const indextable * FocSlave_scanIndexOD (CO_Data *d, UNS16 wIndex, UNS32 * error
  * Even if no pdoTransmit are defined, at least one entry is computed
  * for compilations issues.
  */
-s_PDO_status FocSlave_PDO_status[5] = {s_PDO_status_Initializer,s_PDO_status_Initializer,s_PDO_status_Initializer,s_PDO_status_Initializer,s_PDO_status_Initializer};
+s_PDO_status FocSlave_PDO_status[2] = {s_PDO_status_Initializer,s_PDO_status_Initializer};
 
 const quick_index FocSlave_firstIndex = {
   10, /* SDO_SVR */
   0, /* SDO_CLT */
-  0, /* PDO_RCV */
-  0, /* PDO_RCV_MAP */
-  11, /* PDO_TRS */
-  16 /* PDO_TRS_MAP */
+  11, /* PDO_RCV */
+  12, /* PDO_RCV_MAP */
+  13, /* PDO_TRS */
+  15 /* PDO_TRS_MAP */
 };
 
 const quick_index FocSlave_lastIndex = {
   10, /* SDO_SVR */
   0, /* SDO_CLT */
-  0, /* PDO_RCV */
-  0, /* PDO_RCV_MAP */
-  15, /* PDO_TRS */
-  20 /* PDO_TRS_MAP */
+  11, /* PDO_RCV */
+  12, /* PDO_RCV_MAP */
+  14, /* PDO_TRS */
+  16 /* PDO_TRS_MAP */
 };
 
 const UNS16 FocSlave_ObjdictSize = sizeof(FocSlave_objdict)/sizeof(FocSlave_objdict[0]); 

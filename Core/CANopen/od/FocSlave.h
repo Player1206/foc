@@ -12,11 +12,11 @@ const indextable * FocSlave_scanIndexOD (CO_Data *d, UNS16 wIndex, UNS32 * error
 
 /* Master node data struct */
 extern CO_Data FocSlave_Data;
-extern UNS8 SlaveMap1;		/* Mapped at index 0x2000, subindex 0x00*/
-extern UNS8 SlaveMap2;		/* Mapped at index 0x2001, subindex 0x00*/
-extern UNS8 SlaveMap3;		/* Mapped at index 0x2002, subindex 0x00*/
-extern UNS8 SlaveMap4;		/* Mapped at index 0x2003, subindex 0x00*/
-extern UNS8 SlaveMap5;		/* Mapped at index 0x2004, subindex 0x00*/
+extern REAL32 TargetSpeed_RPM;		/* Mapped at index 0x2000, subindex 0x00*/
+extern REAL32 ActualSpeed_RPM;		/* Mapped at index 0x2001, subindex 0x00*/
+extern INTEGER16 TargetIq_mA;		/* Mapped at index 0x2002, subindex 0x00*/
+extern INTEGER16 ActualIq_mA;		/* Mapped at index 0x2003, subindex 0x00*/
+extern UNS8 Motor_Enable;		/* Mapped at index 0x2004, subindex 0x00*/
 extern UNS8 SlaveMap6;		/* Mapped at index 0x2005, subindex 0x00*/
 extern UNS8 SlaveMap7;		/* Mapped at index 0x2006, subindex 0x00*/
 extern UNS8 SlaveMap8;		/* Mapped at index 0x2007, subindex 0x00*/

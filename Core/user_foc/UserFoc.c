@@ -94,12 +94,11 @@ void UserFoc_Process(void)
         log_index_i = 0;
     }
 
-    printf("%.3f, %.3f, %.3f, %.3f, %.3f\r\n",
+    /* printf("%.3f, %.3f, %.3f, %.3f, %.3f\r\n",
            Target_speed,
            Actual_speed,
            foc_iq_ref,
            foc_iq_meas,
-           SpeedPID.integral);
+           SpeedPID.integral); */
 
-    HAL_Delay(100);
 }
